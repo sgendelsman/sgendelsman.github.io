@@ -104,7 +104,7 @@
 
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 34px 26px; }
 
-  /* sailor-collar cards */
+  /* 90s anime episode cards */
   .card {
     --accent: var(--pink);
     position: relative; display: flex; flex-direction: column;
@@ -120,15 +120,17 @@
     box-shadow: 11px 12px 0 var(--accent);
     outline: none;
   }
-  .collar {
-    position: relative; height: 54px; border-radius: 14px 14px 0 0;
+  .ep {
+    position: relative; height: 40px; border-radius: 14px 14px 0 0; overflow: hidden;
+    display: flex; align-items: center; justify-content: space-between; padding: 0 16px;
     background:
-      linear-gradient(180deg, transparent 34px, #fff 34px, #fff 37px, transparent 37px, transparent 41px, #fff 41px, #fff 44px, transparent 44px),
-      linear-gradient(180deg, var(--navy-2), var(--navy));
+      repeating-linear-gradient(115deg, rgba(255,255,255,.08) 0 6px, transparent 6px 14px),
+      linear-gradient(90deg, var(--navy), var(--navy-2));
+    color: #fff; font-weight: 800; letter-spacing: .12em; font-size: .78rem;
   }
-  .bow { position: absolute; left: 50%; bottom: -16px; width: 62px; height: 34px; margin-left: -31px; z-index: 2; transition: transform .25s ease; }
-  .card:hover .bow { transform: rotate(-6deg) scale(1.08); }
-  .card-body { padding: 26px 22px 18px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+  .ep b { display: inline-block; padding: 2px 10px; background: var(--accent); color: var(--navy); border-radius: 3px; transform: skewX(-12deg); box-shadow: 2px 2px 0 rgba(0,0,0,.25); }
+  .ep .jp { opacity: .85; letter-spacing: .2em; }
+  .card-body { padding: 18px 22px 18px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
   .card-top { display: flex; align-items: center; gap: 14px; }
   .gem {
     flex: none; width: 48px; height: 48px; border-radius: 50%;
@@ -154,8 +156,7 @@
     transform: translateY(14px); transition: transform .35s cubic-bezier(.3,1.6,.5,1);
     pointer-events: none;
   }
-  .peek.right { right: 18px; }
-  .peek.left { left: 18px; }
+  .peek.right, .peek.left { left: 50%; margin-left: -33px; }
   .card:hover .peek, .card:focus-visible .peek { transform: translateY(-2px); }
 
   footer { text-align: center; margin-top: 56px; font-size: .88rem; color: var(--navy); }
@@ -201,13 +202,35 @@
       <path d="M0 -10 C1 -2 2 -1 10 0 C2 1 1 2 0 10 C-1 2 -2 1 -10 0 C-2 -1 -1 -2 0 -10Z"/>
     </symbol>
 
-    <!-- red sailor bow -->
-    <symbol id="bow" viewBox="0 0 62 34">
-      <path d="M31 15 C22 4 6 2 3 8 C0 15 6 24 18 22 C24 21 28 19 31 17 Z" fill="#e8344e" stroke="#1f2f6b" stroke-width="2.2" stroke-linejoin="round"/>
-      <path d="M31 15 C40 4 56 2 59 8 C62 15 56 24 44 22 C38 21 34 19 31 17 Z" fill="#e8344e" stroke="#1f2f6b" stroke-width="2.2" stroke-linejoin="round"/>
-      <path d="M28 18 L20 33 L25 31 L27 34 L31 20 Z M34 18 L42 33 L37 31 L35 34 L31 20 Z" fill="#c9223b" stroke="#1f2f6b" stroke-width="2" stroke-linejoin="round"/>
-      <path d="M8 9 C12 7 18 9 22 12 M54 9 C50 7 44 9 40 12" stroke="#ff8a9a" stroke-width="2" fill="none" stroke-linecap="round"/>
-      <rect x="26" y="10" width="10" height="11" rx="3.5" fill="#ffd24a" stroke="#1f2f6b" stroke-width="2"/>
+    <!-- original chibi magical girl, sitting with legs dangling. 60 x 70 -->
+    <symbol id="girl" viewBox="0 0 60 70">
+      <path d="M44 40 L53 13" stroke="#1f2f6b" stroke-width="4.5" stroke-linecap="round"/>
+      <path d="M44 40 L53 13" stroke="#ffd24a" stroke-width="2.2" stroke-linecap="round"/>
+      <g transform="translate(54 10)"><use href="#spark" x="-7" y="-7" width="14" height="14" fill="#ffd24a" stroke="#1f2f6b" stroke-width="1.6"/></g>
+      <g stroke-linecap="round">
+        <path d="M25 45 L23 61 M35 45 L37 61" stroke="#1f2f6b" stroke-width="6.5"/>
+        <path d="M25 45 L23 61 M35 45 L37 61" stroke="#ffe8dc" stroke-width="4"/>
+      </g>
+      <g stroke="#1f2f6b" stroke-width="1.4">
+        <ellipse cx="22" cy="63.5" rx="4.6" ry="3.2" fill="#ff7fb6"/>
+        <ellipse cx="38" cy="63.5" rx="4.6" ry="3.2" fill="#ff7fb6"/>
+      </g>
+      <path d="M22 30 L38 30 L47 47 C36 51 24 51 13 47 Z" fill="#8fd3ff" stroke="#1f2f6b" stroke-width="1.6" stroke-linejoin="round"/>
+      <path d="M15 45 C25 48 35 48 45 45" stroke="#fff" stroke-width="1.6" fill="none"/>
+      <path d="M25 30 L30 35 L35 30" stroke="#fff" stroke-width="2" fill="none" stroke-linejoin="round"/>
+      <circle cx="30" cy="35.5" r="1.8" fill="#ffd24a" stroke="#1f2f6b" stroke-width=".8"/>
+      <path d="M37 33 L44 39" stroke="#1f2f6b" stroke-width="4.5" stroke-linecap="round"/>
+      <path d="M37 33 L44 39" stroke="#ffe8dc" stroke-width="2.4" stroke-linecap="round"/>
+      <circle cx="30" cy="19" r="13" fill="#ffe8dc" stroke="#1f2f6b" stroke-width="1.6"/>
+      <path d="M15.5 25 C13 8 23 3 30 3 C38 3 47 8 44.5 25 L41 27 L40.5 16 C36 15 33 12.5 31 9.5 C28 13.5 23 15.5 19.5 16 L19 27 Z" fill="#b58cff" stroke="#1f2f6b" stroke-width="1.6" stroke-linejoin="round"/>
+      <path d="M21 8 C24 5.5 28 5 31 5.5" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".85"/>
+      <ellipse cx="25" cy="21" rx="2.6" ry="3.5" fill="#2c47a0"/>
+      <ellipse cx="35" cy="21" rx="2.6" ry="3.5" fill="#2c47a0"/>
+      <circle cx="24.2" cy="19.8" r="1.1" fill="#fff"/><circle cx="34.2" cy="19.8" r="1.1" fill="#fff"/>
+      <ellipse cx="21.5" cy="25.5" rx="2.4" ry="1.3" fill="#ff9cc0" opacity=".8"/>
+      <ellipse cx="38.5" cy="25.5" rx="2.4" ry="1.3" fill="#ff9cc0" opacity=".8"/>
+      <path d="M28.6 26 C29.4 27 30.6 27 31.4 26" stroke="#1f2f6b" stroke-width="1" fill="none" stroke-linecap="round"/>
+      <g transform="translate(41 8)"><use href="#spark" x="-4.5" y="-4.5" width="9" height="9" fill="#ffd24a"/></g>
     </symbol>
 
     <!-- Black short-haired cat, sitting. 100 x 120 -->
@@ -369,29 +392,11 @@
     <div class="burst" aria-hidden="true"></div>
     <div class="brooch" aria-hidden="true">
       <svg viewBox="0 0 150 150">
-        <!-- side wings -->
-        <g fill="#fff" stroke="#1f2f6b" stroke-width="2.2" stroke-linejoin="round">
-          <path d="M30 70 C14 58 2 62 0 70 C8 72 12 76 14 82 C20 80 26 80 32 84 Z"/>
-          <path d="M120 70 C136 58 148 62 150 70 C142 72 138 76 136 82 C130 80 124 80 118 84 Z"/>
-        </g>
-        <path d="M8 69 C16 68 22 72 28 76 M142 69 C134 68 128 72 122 76" stroke="#a9b8ff" stroke-width="2" fill="none" stroke-linecap="round"/>
-        <!-- compact -->
-        <circle cx="75" cy="75" r="50" fill="url(#goldRing)" stroke="#1f2f6b" stroke-width="3"/>
-        <circle cx="75" cy="75" r="40" fill="#ffb3d4" stroke="#1f2f6b" stroke-width="2.2"/>
-        <circle cx="75" cy="75" r="40" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="2 6" opacity=".7"/>
-        <path d="M84 47 A27 27 0 1 0 101 90 A22 22 0 1 1 84 47 Z" fill="url(#goldRing)" stroke="#1f2f6b" stroke-width="2.2" stroke-linejoin="round"/>
-        <g transform="translate(91 64)"><use href="#spark" x="-8" y="-8" width="16" height="16" fill="#fff"/></g>
-        <!-- four gems -->
-        <g stroke="#1f2f6b" stroke-width="2">
-          <circle cx="75" cy="25" r="7" fill="#e8344e"/>
-          <circle cx="125" cy="75" r="7" fill="#5aa0ff"/>
-          <circle cx="75" cy="125" r="7" fill="#4fd08a"/>
-          <circle cx="25" cy="75" r="7" fill="#ff9a3c"/>
-        </g>
-        <g fill="#fff" opacity=".85">
-          <circle cx="73" cy="23" r="2"/><circle cx="123" cy="73" r="2"/><circle cx="73" cy="123" r="2"/><circle cx="23" cy="73" r="2"/>
-        </g>
-        <path d="M50 52 C55 44 64 39 72 38" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/>
+        <path d="M74 20 A55 55 0 1 0 126 96 A46 46 0 0 1 74 20 Z" fill="url(#goldRing)" stroke="#1f2f6b" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M45 42 C36 54 33 70 37 86" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".75"/>
+        <use href="#girl" x="74" y="66" width="46" height="54"/>
+        <g transform="translate(128 40)"><use href="#spark" x="-9" y="-9" width="18" height="18" fill="#fff"/></g>
+        <g transform="translate(20 118)"><use href="#spark" x="-6" y="-6" width="12" height="12" fill="#ffe27a"/></g>
       </svg>
     </div>
     <h1>Moonlit Pages</h1>
@@ -478,7 +483,7 @@
         : '<svg class="peek left" aria-hidden="true"><use href="#peek-tabby"/></svg>';
       return `<a class="card" href="${url}" style="--accent:${accent};--i:${(i * 0.08).toFixed(2)}s">
         ${peek}
-        <div class="collar"><svg class="bow" aria-hidden="true"><use href="#bow"/></svg></div>
+        <div class="ep"><b>EP.${String(i + 1).padStart(2, '0')}</b><span class="jp">第${i + 1}話</span></div>
         <div class="card-body">
           <div class="card-top">
             <div class="gem"><svg viewBox="0 0 24 24" aria-hidden="true">${icon}</svg></div>
