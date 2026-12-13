@@ -4,155 +4,167 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Moonlit Pages</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M40 6a26 26 0 1 0 18 40A22 22 0 1 1 40 6z' fill='%23f7d774'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='29' fill='%23ffd24a' stroke='%23e0a51f' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='22' fill='%23ffb3d4'/%3E%3Cpath d='M38 16a17 17 0 1 0 10 28A14 14 0 1 1 38 16z' fill='%23ffd24a'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Kaisei+Decol:wght@700&family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
-    --night: #12133a;
-    --night-2: #2a1f5c;
-    --pink: #ff8fc8;
-    --pink-soft: #ffd3ea;
-    --gold: #f7d774;
-    --gold-deep: #e0b13f;
-    --lilac: #c9b6ff;
-    --text: #fdf6ff;
-    --muted: #d9cdf3;
+    --navy: #1f2f6b;
+    --navy-2: #2c47a0;
+    --pink: #ff8ec2;
+    --pink-2: #ffc4df;
+    --peri: #a9b8ff;
+    --red: #e8344e;
+    --gold: #ffd24a;
+    --gold-deep: #e0a51f;
+    --cream: #fffaf2;
+    --ink: #2b2433;
   }
   * { box-sizing: border-box; }
-  html { background: #4a2a6e; }
+  html { background: #b7b9f5; }
   html, body { margin: 0; min-height: 100vh; }
   body {
-    font-family: 'Quicksand', system-ui, sans-serif;
-    color: var(--text);
+    font-family: 'M PLUS Rounded 1c', system-ui, sans-serif;
+    color: var(--navy);
     background:
-      radial-gradient(ellipse at 20% 0%, rgba(255,143,200,.28), transparent 55%),
-      radial-gradient(ellipse at 90% 30%, rgba(201,182,255,.25), transparent 50%),
-      linear-gradient(180deg, var(--night) 0%, var(--night-2) 70%, #4a2a6e 100%);
+      radial-gradient(circle at 50% 18%, rgba(255,255,255,.75), transparent 38%),
+      linear-gradient(180deg, #ffd0e6 0%, #f3c9f1 30%, #cbc6fb 62%, #a8b6f3 100%);
     background-attachment: fixed;
     overflow-x: hidden;
   }
+  /* screentone dots, like a 90s cel background */
+  body::before {
+    content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    background-image: radial-gradient(rgba(255,255,255,.55) 1.2px, transparent 1.4px);
+    background-size: 14px 14px;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 55%, transparent 100%);
+            mask-image: linear-gradient(180deg, transparent 0%, #000 55%, transparent 100%);
+  }
 
-  /* twinkling star field */
   #sky { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
-  .star {
-    position: absolute; width: 3px; height: 3px; border-radius: 50%;
-    background: #fff; box-shadow: 0 0 6px 1px rgba(255,255,255,.8);
-    animation: twinkle var(--d, 3s) ease-in-out infinite; animation-delay: var(--delay, 0s);
+  .sparkle {
+    position: absolute; width: var(--s, 16px); height: var(--s, 16px);
+    animation: glint var(--d, 3s) ease-in-out infinite; animation-delay: var(--delay, 0s);
   }
-  .star.big { width: 14px; height: 14px; background: none; box-shadow: none; }
-  .star.big::before, .star.big::after {
-    content: ''; position: absolute; left: 50%; top: 50%;
-    background: var(--pink-soft); border-radius: 2px;
-    transform: translate(-50%, -50%);
+  .sparkle svg { width: 100%; height: 100%; display: block; overflow: visible; }
+  @keyframes glint {
+    0%, 100% { opacity: .15; transform: scale(.4) rotate(0deg); }
+    50% { opacity: 1; transform: scale(1) rotate(45deg); }
   }
-  .star.big::before { width: 2px; height: 14px; }
-  .star.big::after { width: 14px; height: 2px; }
-  @keyframes twinkle { 0%,100% { opacity: .25; transform: scale(.7); } 50% { opacity: 1; transform: scale(1.15); } }
 
   .shooting {
-    position: fixed; top: 12%; left: -10%; width: 140px; height: 2px; z-index: 0;
-    background: linear-gradient(90deg, transparent, #fff);
-    border-radius: 2px; opacity: 0; transform: rotate(18deg);
-    animation: shoot 9s ease-in 2s infinite; pointer-events: none;
+    position: fixed; top: 10%; left: -12%; width: 170px; height: 3px; z-index: 0;
+    background: linear-gradient(90deg, transparent, var(--pink), #fff);
+    border-radius: 3px; opacity: 0; transform: rotate(16deg);
+    animation: shoot 10s ease-in 2s infinite; pointer-events: none;
+    filter: drop-shadow(0 0 6px #fff);
   }
   @keyframes shoot {
-    0% { opacity: 0; transform: translate(0,0) rotate(18deg); }
+    0% { opacity: 0; transform: translate(0,0) rotate(16deg); }
     3% { opacity: 1; }
-    12% { opacity: 0; transform: translate(70vw, 23vw) rotate(18deg); }
-    100% { opacity: 0; transform: translate(70vw, 23vw) rotate(18deg); }
+    12% { opacity: 0; transform: translate(72vw, 20vw) rotate(16deg); }
+    100% { opacity: 0; transform: translate(72vw, 20vw) rotate(16deg); }
   }
 
-  main { position: relative; z-index: 1; max-width: 1000px; margin: 0 auto; padding: 56px 22px 40px; }
+  main { position: relative; z-index: 1; max-width: 1020px; margin: 0 auto; padding: 40px 22px 36px; }
 
-  header { text-align: center; margin-bottom: 44px; }
-  .moon-wrap { width: 132px; height: 132px; margin: 0 auto 18px; position: relative; animation: float 6s ease-in-out infinite; }
-  .moon-wrap svg { width: 100%; height: 100%; filter: drop-shadow(0 0 22px rgba(247,215,116,.65)); }
-  @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+  header { text-align: center; margin-bottom: 52px; position: relative; }
+
+  /* anime light burst behind the brooch */
+  .burst {
+    position: absolute; left: 50%; top: 82px; width: 520px; height: 520px; margin: -260px 0 0 -260px;
+    background: repeating-conic-gradient(from 0deg, rgba(255,255,255,.55) 0deg 4deg, transparent 4deg 15deg);
+    -webkit-mask-image: radial-gradient(circle, #000 18%, transparent 62%);
+            mask-image: radial-gradient(circle, #000 18%, transparent 62%);
+    animation: spin 60s linear infinite; pointer-events: none; z-index: -1;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .brooch { width: 150px; height: 150px; margin: 6px auto 14px; animation: float 5s ease-in-out infinite; }
+  .brooch svg { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 6px 0 rgba(31,47,107,.18)) drop-shadow(0 0 18px rgba(255,255,255,.9)); }
+  @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
 
   h1 {
-    font-family: 'Cinzel Decorative', serif; font-size: clamp(2.1rem, 6vw, 3.4rem);
-    margin: 0; letter-spacing: .03em;
-    background: linear-gradient(90deg, var(--gold) 0%, #fff3c4 45%, var(--pink) 100%);
-    -webkit-background-clip: text; background-clip: text; color: transparent;
-    text-shadow: 0 0 30px rgba(255,143,200,.25);
+    font-family: 'Kaisei Decol', serif; font-weight: 700;
+    font-size: clamp(2.6rem, 8vw, 4.4rem); line-height: 1; margin: 0;
+    color: #ff6fb0;
+    -webkit-text-stroke: 10px #fff; paint-order: stroke fill;
+    text-shadow: 5px 5px 0 var(--navy), 0 0 24px rgba(255,255,255,.8);
+    letter-spacing: .01em; font-style: italic;
   }
-  .tagline { margin: 10px 0 0; color: var(--muted); font-size: 1.05rem; font-weight: 500; }
-  .ribbon {
-    display: inline-flex; align-items: center; gap: 10px; margin-top: 18px;
-    padding: 7px 18px; border-radius: 999px;
-    background: linear-gradient(90deg, rgba(255,143,200,.25), rgba(201,182,255,.25));
-    border: 1px solid rgba(247,215,116,.5); font-size: .9rem; color: var(--pink-soft);
+  .kana {
+    display: inline-block; margin-top: 12px; padding: 4px 16px;
+    font-weight: 800; font-size: .95rem; letter-spacing: .35em;
+    color: #fff; background: var(--navy); border-radius: 4px;
+    transform: skewX(-12deg); box-shadow: 4px 4px 0 var(--pink);
   }
+  .kana span { display: inline-block; transform: skewX(12deg); }
+  .tagline { margin: 16px 0 0; font-weight: 700; color: var(--navy); font-size: 1.05rem; }
 
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 22px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 34px 26px; }
 
+  /* sailor-collar cards */
   .card {
     --accent: var(--pink);
-    position: relative; display: flex; flex-direction: column; gap: 10px;
-    padding: 24px 22px 20px; border-radius: 22px; text-decoration: none; color: var(--text);
-    background: linear-gradient(160deg, rgba(255,255,255,.14), rgba(255,255,255,.05));
-    border: 1.5px solid rgba(247,215,116,.45);
-    box-shadow: 0 10px 30px rgba(10,5,40,.45), inset 0 0 0 1px rgba(255,255,255,.05);
-    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
-    transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
-    overflow: hidden;
-    opacity: 0; animation: rise .6s ease forwards; animation-delay: var(--i, 0s);
+    position: relative; display: flex; flex-direction: column;
+    text-decoration: none; color: var(--navy);
+    background: var(--cream); border: 3px solid var(--navy); border-radius: 18px;
+    box-shadow: 7px 7px 0 var(--accent);
+    transition: transform .2s ease, box-shadow .2s ease;
+    opacity: 0; animation: rise .55s ease forwards; animation-delay: var(--i, 0s);
   }
-  @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-  .card::before {
-    content: ''; position: absolute; inset: 0 0 auto 0; height: 5px;
-    background: linear-gradient(90deg, var(--accent), var(--gold));
-  }
+  @keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
   .card:hover, .card:focus-visible {
-    transform: translateY(-6px) rotate(-.4deg);
-    border-color: var(--gold);
-    box-shadow: 0 16px 40px rgba(10,5,40,.55), 0 0 26px color-mix(in srgb, var(--accent) 55%, transparent);
+    transform: translate(-3px, -5px);
+    box-shadow: 11px 12px 0 var(--accent);
     outline: none;
   }
-  .card:hover .gem { transform: rotate(20deg) scale(1.08); }
-
+  .collar {
+    position: relative; height: 54px; border-radius: 14px 14px 0 0;
+    background:
+      linear-gradient(180deg, transparent 34px, #fff 34px, #fff 37px, transparent 37px, transparent 41px, #fff 41px, #fff 44px, transparent 44px),
+      linear-gradient(180deg, var(--navy-2), var(--navy));
+  }
+  .bow { position: absolute; left: 50%; bottom: -16px; width: 62px; height: 34px; margin-left: -31px; z-index: 2; transition: transform .25s ease; }
+  .card:hover .bow { transform: rotate(-6deg) scale(1.08); }
+  .card-body { padding: 26px 22px 18px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
   .card-top { display: flex; align-items: center; gap: 14px; }
   .gem {
-    flex: none; width: 50px; height: 50px; border-radius: 50%;
+    flex: none; width: 48px; height: 48px; border-radius: 50%;
     display: grid; place-items: center;
-    background: radial-gradient(circle at 35% 30%, #fff 0%, var(--accent) 45%, color-mix(in srgb, var(--accent) 60%, #000) 100%);
-    border: 3px solid var(--gold); box-shadow: 0 0 14px color-mix(in srgb, var(--accent) 70%, transparent);
-    transition: transform .3s ease;
+    background: radial-gradient(circle at 35% 30%, #fff 0%, var(--accent) 50%, color-mix(in srgb, var(--accent) 65%, #000) 100%);
+    border: 3px solid var(--gold); box-shadow: 0 0 0 2px var(--navy);
   }
-  .gem svg { width: 24px; height: 24px; fill: #fff; filter: drop-shadow(0 1px 2px rgba(0,0,0,.35)); }
-  .card h2 { margin: 0; font-size: 1.3rem; font-weight: 700; line-height: 1.2; }
-  .card p { margin: 0; color: var(--muted); line-height: 1.5; font-size: .98rem; flex: 1; }
-  .card .meta { display: flex; justify-content: space-between; align-items: center; font-size: .82rem; color: var(--pink-soft); opacity: .9; }
-  .card .go { font-weight: 700; color: var(--gold); }
+  .gem svg { width: 22px; height: 22px; fill: #fff; filter: drop-shadow(0 1px 1px rgba(0,0,0,.35)); }
+  .card h2 { margin: 0; font-size: 1.28rem; font-weight: 800; line-height: 1.2; }
+  .card p { margin: 0; color: #4a4f7a; line-height: 1.55; font-size: .97rem; font-weight: 500; flex: 1; }
+  .card .meta { display: flex; justify-content: space-between; align-items: center; font-size: .8rem; font-weight: 700; color: #8a7fb0; border-top: 2px dashed var(--pink-2); padding-top: 10px; }
+  .card .go { color: #fff; background: var(--red); padding: 3px 12px; border-radius: 999px; box-shadow: 2px 2px 0 var(--navy); }
 
-  .status { text-align: center; color: var(--muted); padding: 30px 0; grid-column: 1 / -1; }
-
-  footer { text-align: center; margin-top: 50px; font-size: .85rem; color: var(--muted); opacity: .8; }
-  footer .hearts { color: var(--pink); letter-spacing: .4em; }
+  .status { text-align: center; color: var(--navy); font-weight: 700; padding: 30px 0; grid-column: 1 / -1; }
 
   /* the cats */
   .blink { transform-box: fill-box; transform-origin: center; animation: blink 5s infinite; }
   .blink.late { animation-delay: 1.7s; }
   @keyframes blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
 
-  .card { overflow: visible; }
-  .card::before { border-radius: 22px 22px 0 0; }
   .peek {
-    position: absolute; top: -26px; width: 58px; height: 44px; z-index: 2;
-    transform: translateY(12px); transition: transform .35s cubic-bezier(.3,1.6,.5,1);
+    position: absolute; top: -40px; width: 66px; height: 50px; z-index: 3;
+    transform: translateY(14px); transition: transform .35s cubic-bezier(.3,1.6,.5,1);
     pointer-events: none;
   }
-  .peek.right { right: 26px; }
-  .peek.left { left: 92px; }
-  .card:hover .peek, .card:focus-visible .peek { transform: translateY(-4px); }
+  .peek.right { right: 18px; }
+  .peek.left { left: 18px; }
+  .card:hover .peek, .card:focus-visible .peek { transform: translateY(-2px); }
 
-  .cat-scene { display: block; width: 300px; max-width: 70%; margin: 0 auto 4px; overflow: visible; }
-  .cat-scene .float-heart { animation: drift 4s ease-in infinite; opacity: 0; }
+  footer { text-align: center; margin-top: 56px; font-size: .88rem; color: var(--navy); }
+  .cat-scene { display: block; width: 320px; max-width: 80%; margin: 0 auto 4px; overflow: visible; }
+  .cat-scene .float-heart { animation: drift 4s ease-in infinite; opacity: 0; transform-box: fill-box; }
   .cat-scene .float-heart.h2 { animation-delay: 2s; }
   @keyframes drift { 0% { opacity: 0; transform: translateY(0) scale(.6); } 20% { opacity: 1; } 100% { opacity: 0; transform: translateY(-34px) scale(1); } }
-  .cat-caption { margin: 0 0 14px; color: var(--pink-soft); font-weight: 600; }
+  .cat-caption { display: inline-block; margin: 6px 0 12px; font-weight: 800; color: #fff; background: var(--pink); padding: 4px 16px; border-radius: 999px; border: 2px solid var(--navy); box-shadow: 3px 3px 0 var(--navy); }
+  footer .small { opacity: .75; font-weight: 500; }
 
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -161,85 +173,190 @@
 </style>
 </head>
 <body>
-<!-- Cat drawings, reused around the page -->
+
+<!-- Drawings reused around the page -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
-    <!-- Black short-haired cat, sitting, facing out. 100 x 120 -->
+    <!-- tabby eyes: pale green with a gold rim -->
+    <radialGradient id="eyeTabby" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#5f7a4c"/>
+      <stop offset="45%" stop-color="#93ab72"/>
+      <stop offset="85%" stop-color="#c6c06a"/>
+      <stop offset="100%" stop-color="#a99a46"/>
+    </radialGradient>
+    <!-- black cat eyes: a touch greener -->
+    <radialGradient id="eyeBlack" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#4f7d35"/>
+      <stop offset="45%" stop-color="#86b552"/>
+      <stop offset="85%" stop-color="#b7cf5a"/>
+      <stop offset="100%" stop-color="#8ea23c"/>
+    </radialGradient>
+    <linearGradient id="goldRing" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fff1a8"/>
+      <stop offset="45%" stop-color="#ffd24a"/>
+      <stop offset="100%" stop-color="#d9961a"/>
+    </linearGradient>
+
+    <symbol id="spark" viewBox="-10 -10 20 20">
+      <path d="M0 -10 C1 -2 2 -1 10 0 C2 1 1 2 0 10 C-1 2 -2 1 -10 0 C-2 -1 -1 -2 0 -10Z"/>
+    </symbol>
+
+    <!-- red sailor bow -->
+    <symbol id="bow" viewBox="0 0 62 34">
+      <path d="M31 15 C22 4 6 2 3 8 C0 15 6 24 18 22 C24 21 28 19 31 17 Z" fill="#e8344e" stroke="#1f2f6b" stroke-width="2.2" stroke-linejoin="round"/>
+      <path d="M31 15 C40 4 56 2 59 8 C62 15 56 24 44 22 C38 21 34 19 31 17 Z" fill="#e8344e" stroke="#1f2f6b" stroke-width="2.2" stroke-linejoin="round"/>
+      <path d="M28 18 L20 33 L25 31 L27 34 L31 20 Z M34 18 L42 33 L37 31 L35 34 L31 20 Z" fill="#c9223b" stroke="#1f2f6b" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M8 9 C12 7 18 9 22 12 M54 9 C50 7 44 9 40 12" stroke="#ff8a9a" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <rect x="26" y="10" width="10" height="11" rx="3.5" fill="#ffd24a" stroke="#1f2f6b" stroke-width="2"/>
+    </symbol>
+
+    <!-- Black short-haired cat, sitting. 100 x 120 -->
     <symbol id="cat-black" viewBox="0 0 100 120">
-      <path d="M28 112 C20 86 30 60 50 58 C70 60 80 86 72 112 Z" fill="#17171f" stroke="#7d6cc4" stroke-width="1.4"/>
-      <ellipse cx="41" cy="111" rx="7" ry="4" fill="#22222c"/>
-      <ellipse cx="59" cy="111" rx="7" ry="4" fill="#22222c"/>
-      <path d="M30 40 L28 14 L46 29 Z M70 40 L72 14 L54 29 Z" fill="#17171f" stroke="#7d6cc4" stroke-width="1.4" stroke-linejoin="round"/>
-      <ellipse cx="50" cy="45" rx="23" ry="19" fill="#17171f" stroke="#7d6cc4" stroke-width="1.4"/>
-      <path d="M32 33 L31 20 L41 29 Z M68 33 L69 20 L59 29 Z" fill="#f59ac4" opacity=".8"/>
+      <g stroke="#0b0a10" stroke-width="1.8" stroke-linejoin="round">
+        <path d="M28 112 C20 86 30 60 50 58 C70 60 80 86 72 112 Z" fill="#23212d"/>
+        <path d="M30 40 L28 13 L47 29 Z M70 40 L72 13 L53 29 Z" fill="#23212d"/>
+      </g>
+      <!-- cel highlight from upper left -->
+      <path d="M31 100 C27 84 33 68 43 63 C37 72 34 86 36 100 Z" fill="#46435a" opacity=".85"/>
+      <path d="M33 32 L32 20 L42 29 Z M67 32 L68 20 L58 29 Z" fill="#d690a8"/>
+      <path d="M34 30 L33 22 M66 30 L67 22" stroke="#f3d6e0" stroke-width="1" stroke-linecap="round"/>
+      <g stroke="#0b0a10" stroke-width="1.8">
+        <ellipse cx="50" cy="45" rx="23.5" ry="19.5" fill="#23212d"/>
+      </g>
+      <path d="M31 40 C32 32 40 28 47 28 C41 31 36 35 34 42 Z" fill="#46435a" opacity=".85"/>
+      <!-- eyes -->
       <g class="blink">
-        <ellipse cx="41" cy="44" rx="4.6" ry="5" fill="#d7ec4f"/>
-        <ellipse cx="59" cy="44" rx="4.6" ry="5" fill="#d7ec4f"/>
-        <ellipse cx="41" cy="44" rx="1.4" ry="4" fill="#0b0b10"/>
-        <ellipse cx="59" cy="44" rx="1.4" ry="4" fill="#0b0b10"/>
+        <g stroke="#0b0a10" stroke-width="1.3">
+          <ellipse cx="40.5" cy="44" rx="5.6" ry="6" fill="url(#eyeBlack)"/>
+          <ellipse cx="59.5" cy="44" rx="5.6" ry="6" fill="url(#eyeBlack)"/>
+        </g>
+        <ellipse cx="40.5" cy="44.5" rx="1.8" ry="4.6" fill="#0b0a10"/>
+        <ellipse cx="59.5" cy="44.5" rx="1.8" ry="4.6" fill="#0b0a10"/>
+        <circle cx="38.6" cy="41.6" r="1.9" fill="#fff"/><circle cx="57.6" cy="41.6" r="1.9" fill="#fff"/>
+        <circle cx="42.3" cy="47" r=".8" fill="#fff"/><circle cx="61.3" cy="47" r=".8" fill="#fff"/>
       </g>
-      <path d="M47.5 51 H52.5 L50 54 Z" fill="#f59ac4"/>
-      <g stroke="#cfc6ee" stroke-width=".8" opacity=".55" stroke-linecap="round">
-        <path d="M38 53 L22 50 M38 55 L23 57 M62 53 L78 50 M62 55 L77 57"/>
+      <path d="M47.6 51.6 H52.4 C52.4 53 51 54.2 50 54.2 C49 54.2 47.6 53 47.6 51.6 Z" fill="#b06a83" stroke="#0b0a10" stroke-width=".9"/>
+      <path d="M50 54.2 V56 M50 56 C48.8 57.4 47 57.4 46 56.4 M50 56 C51.2 57.4 53 57.4 54 56.4" stroke="#0b0a10" stroke-width="1" fill="none" stroke-linecap="round"/>
+      <g stroke="#d9d5ea" stroke-width=".8" opacity=".8" stroke-linecap="round" fill="none">
+        <path d="M39 53 C32 51 26 50 18 50 M39 55 C32 55 26 56 19 58 M61 53 C68 51 74 50 82 50 M61 55 C68 55 74 56 81 58"/>
       </g>
+      <g stroke="#0b0a10" stroke-width="1.6">
+        <ellipse cx="41" cy="111" rx="7.5" ry="4.2" fill="#2c2a37"/>
+        <ellipse cx="59" cy="111" rx="7.5" ry="4.2" fill="#2c2a37"/>
+      </g>
+      <path d="M38.5 110 V113 M42 110 V113 M57.5 110 V113 M61 110 V113" stroke="#0b0a10" stroke-width=".9"/>
     </symbol>
 
-    <!-- Tabby medium-haired cat, sitting, facing out, fluffier. 100 x 120 -->
+    <!-- Tabby medium-haired cat, sitting, gray-brown with dark stripes. 100 x 120 -->
     <symbol id="cat-tabby" viewBox="0 0 100 120">
-      <path d="M24 112 C16 94 20 72 30 63 L34 60 C42 57 58 57 66 60 L70 63 C80 72 84 94 76 112 Z" fill="#b97b42"/>
-      <g stroke="#6e4321" stroke-width="3" fill="none" stroke-linecap="round">
-        <path d="M27 80 C32 82 34 86 33 90 M25 94 C30 95 32 99 31 103 M73 80 C68 82 66 86 67 90 M75 94 C70 95 68 99 69 103"/>
+      <g stroke="#2b2433" stroke-width="1.8" stroke-linejoin="round">
+        <path d="M24 112 C16 94 19 74 28 64 L31 61 L34 63 L36 59 C44 56 56 56 64 59 L66 63 L69 61 L72 64 C81 74 84 94 76 112 Z" fill="#868b7c"/>
       </g>
-      <path d="M36 61 L40 70 L44 63 L47 73 L50 64 L53 73 L56 63 L60 70 L64 61 C64 82 58 96 50 100 C42 96 36 82 36 61 Z" fill="#f2dcb3"/>
-      <ellipse cx="40" cy="111" rx="8" ry="4.5" fill="#f2dcb3"/>
-      <ellipse cx="60" cy="111" rx="8" ry="4.5" fill="#f2dcb3"/>
-      <path d="M29 40 L27 12 L46 28 Z M71 40 L73 12 L54 28 Z" fill="#b97b42" stroke-linejoin="round"/>
-      <path d="M31 33 L30 18 L41 28 Z M69 33 L70 18 L59 28 Z" fill="#f59ac4" opacity=".75"/>
-      <path d="M31 22 L34 27 M69 22 L66 27" stroke="#f2dcb3" stroke-width="1.5" stroke-linecap="round"/>
-      <path d="M27 44 C27 32 38 26 50 26 C62 26 73 32 73 44 L78 50 L72 52 L76 58 L68 58 C63 63 57 65 50 65 C43 65 37 63 32 58 L24 58 L28 52 L22 50 Z" fill="#b97b42"/>
-      <path d="M38 52 C41 58 46 60 50 60 C54 60 59 58 62 52 C58 55 54 56 50 56 C46 56 42 55 38 52 Z" fill="#f2dcb3"/>
-      <g stroke="#6e4321" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M62 64 C72 72 78 92 75 110 L64 110 C67 94 67 78 62 64 Z" fill="#45483f" opacity=".7"/>
+      <!-- dark saddle over the shoulders and back -->
+      <path d="M28 64 L31 61 L34 63 L36 59 C30 66 27 78 27 90 C25 96 24 104 25 110 C18 94 19 74 28 64 Z" fill="#2a2b26"/>
+      <path d="M72 64 L69 61 L66 63 L64 59 C70 66 73 78 73 90 C75 96 76 104 75 110 C82 94 81 74 72 64 Z" fill="#2a2b26"/>
+      <g stroke="#1c1d1a" stroke-width="3.6" fill="none" stroke-linecap="round">
+        <path d="M26 72 C31 74 34 78 34 82 M25 84 C31 85 34 89 33 94 M24 97 C29 98 32 102 31 106 M74 72 C69 74 66 78 66 82 M75 84 C69 85 66 89 67 94 M76 97 C71 98 68 102 69 106"/>
+      </g>
+      <!-- fluffy chest ruff -->
+      <path d="M35 60 L39 70 L42 63 L46 74 L50 64 L54 74 L58 63 L61 70 L65 60 C66 82 59 96 50 101 C41 96 34 82 35 60 Z" fill="#ece6da" stroke="#2b2433" stroke-width="1.4" stroke-linejoin="round"/>
+      <path d="M45 84 L47 90 M50 86 L50 93 M55 84 L53 90" stroke="#c9c0b0" stroke-width="1.2" stroke-linecap="round"/>
+      <g stroke="#2b2433" stroke-width="1.6">
+        <ellipse cx="40" cy="111" rx="8.5" ry="4.6" fill="#ece6da"/>
+        <ellipse cx="60" cy="111" rx="8.5" ry="4.6" fill="#ece6da"/>
+      </g>
+      <path d="M37 110 V113.5 M41 110 V113.5 M57 110 V113.5 M61 110 V113.5" stroke="#2b2433" stroke-width=".9"/>
+      <!-- ears with white tufts -->
+      <path d="M29 40 L26 11 L47 28 Z M71 40 L74 11 L53 28 Z" fill="#868b7c" stroke="#2b2433" stroke-width="1.8" stroke-linejoin="round"/>
+      <path d="M31 33 L29.5 17 L41 28 Z M69 33 L70.5 17 L59 28 Z" fill="#e8b0bb"/>
+      <path d="M31 31 L33 20 M33 32 L36 22 M69 31 L67 20 M67 32 L64 22" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/>
+      <!-- fluffy head -->
+      <path d="M27 44 C27 31 38 25 50 25 C62 25 73 31 73 44 L79 49 L73 52 L78 57 L70 58 L72 62 L64 61 C60 64 55 66 50 66 C45 66 40 64 36 61 L28 62 L30 58 L22 57 L27 52 L21 49 Z" fill="#868b7c" stroke="#2b2433" stroke-width="1.8" stroke-linejoin="round"/>
+      <!-- warm tan around the eyes and nose -->
+      <ellipse cx="40.5" cy="45" rx="8" ry="7" fill="#9a8e70" opacity=".75"/>
+      <ellipse cx="59.5" cy="45" rx="8" ry="7" fill="#9a8e70" opacity=".75"/>
+      <path d="M46 47 L50 52 L54 47 C52 45 48 45 46 47 Z" fill="#a89676"/>
+      <!-- white muzzle and chin -->
+      <path d="M40 54 C41 59 45 62 50 62 C55 62 59 59 60 54 C57 56 54 57 50 57 C46 57 43 56 40 54 Z" fill="#f1ece3"/>
+      <ellipse cx="45.5" cy="55" rx="5" ry="3.4" fill="#f1ece3"/>
+      <ellipse cx="54.5" cy="55" rx="5" ry="3.4" fill="#f1ece3"/>
+      <!-- tabby markings -->
+      <g stroke="#1c1d1a" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round">
         <path d="M42 37 L45 30 L50 35 L55 30 L58 37"/>
-        <path d="M28 47 L35 48 M29 52 L35 51 M72 47 L65 48 M71 52 L65 51"/>
+        <path d="M47 28 L47.5 32 M50 27 L50 33 M53 28 L52.5 32"/>
+        <path d="M30 37 C33 34 36 33 38 34 M70 37 C67 34 64 33 62 34 M28 56 L34 55 M72 56 L66 55" stroke-width="2"/>
+        <path d="M28 46 L35 47.5 M28.5 51 L35 50.5 M72 46 L65 47.5 M71.5 51 L65 50.5"/>
+        <path d="M35 39 C37 37 39 37 41 38 M65 39 C63 37 61 37 59 38" stroke-width="1.6"/>
       </g>
+      <!-- eyes -->
       <g class="blink late">
-        <ellipse cx="41" cy="44" rx="4.6" ry="5" fill="#9fd36a"/>
-        <ellipse cx="59" cy="44" rx="4.6" ry="5" fill="#9fd36a"/>
-        <ellipse cx="41" cy="44" rx="1.4" ry="4" fill="#1a1208"/>
-        <ellipse cx="59" cy="44" rx="1.4" ry="4" fill="#1a1208"/>
+        <g stroke="#2b2433" stroke-width="1.3">
+          <ellipse cx="40.5" cy="44.5" rx="5.6" ry="6" fill="url(#eyeTabby)"/>
+          <ellipse cx="59.5" cy="44.5" rx="5.6" ry="6" fill="url(#eyeTabby)"/>
+        </g>
+        <ellipse cx="40.5" cy="45" rx="2" ry="4.6" fill="#141018"/>
+        <ellipse cx="59.5" cy="45" rx="2" ry="4.6" fill="#141018"/>
+        <circle cx="38.6" cy="42" r="1.9" fill="#fff"/><circle cx="57.6" cy="42" r="1.9" fill="#fff"/>
+        <circle cx="42.3" cy="47.5" r=".8" fill="#fff"/><circle cx="61.3" cy="47.5" r=".8" fill="#fff"/>
       </g>
-      <path d="M47.5 51 H52.5 L50 54 Z" fill="#e57fa8"/>
-      <g stroke="#fff" stroke-width=".8" opacity=".6" stroke-linecap="round">
-        <path d="M38 53 L22 50 M38 55 L23 57 M62 53 L78 50 M62 55 L77 57"/>
+      <path d="M47.4 51.4 H52.6 C52.6 53 51 54.2 50 54.2 C49 54.2 47.4 53 47.4 51.4 Z" fill="#e3a0a3" stroke="#2b2433" stroke-width=".9"/>
+      <path d="M50 54.2 V56 M50 56 C48.8 57.4 47 57.4 46 56.4 M50 56 C51.2 57.4 53 57.4 54 56.4" stroke="#2b2433" stroke-width="1" fill="none" stroke-linecap="round"/>
+      <g stroke="#fff" stroke-width=".9" stroke-linecap="round" fill="none">
+        <path d="M40 54 C32 52 25 51 15 51 M40 56 C32 56 25 57 16 60 M60 54 C68 52 75 51 85 51 M60 56 C68 56 75 57 84 60"/>
       </g>
     </symbol>
 
-    <!-- Peeking heads with paws over an edge. 60 x 44 -->
-    <symbol id="peek-black" viewBox="0 0 60 44">
-      <path d="M13 20 L12 3 L24 13 Z M47 20 L48 3 L36 13 Z" fill="#17171f" stroke="#7d6cc4" stroke-width="1.2" stroke-linejoin="round"/>
-      <ellipse cx="30" cy="26" rx="19" ry="15" fill="#17171f" stroke="#7d6cc4" stroke-width="1.2"/>
-      <path d="M15 16 L14 7 L21 13 Z M45 16 L46 7 L39 13 Z" fill="#f59ac4" opacity=".8"/>
+    <!-- Peeking heads with paws over an edge. 66 x 50 -->
+    <symbol id="peek-black" viewBox="0 0 66 50">
+      <path d="M14 22 L12 3 L26 14 Z M52 22 L54 3 L40 14 Z" fill="#23212d" stroke="#0b0a10" stroke-width="1.6" stroke-linejoin="round"/>
+      <path d="M16 17 L15 8 L23 14 Z M50 17 L51 8 L43 14 Z" fill="#d690a8"/>
+      <ellipse cx="33" cy="28" rx="21" ry="16.5" fill="#23212d" stroke="#0b0a10" stroke-width="1.6"/>
+      <path d="M14 24 C15 17 22 13 29 12.5 C23 15 18 19 17 25 Z" fill="#46435a" opacity=".85"/>
       <g class="blink">
-        <ellipse cx="23" cy="25" rx="3.8" ry="4.2" fill="#d7ec4f"/><ellipse cx="37" cy="25" rx="3.8" ry="4.2" fill="#d7ec4f"/>
-        <ellipse cx="23" cy="25" rx="1.1" ry="3.3" fill="#0b0b10"/><ellipse cx="37" cy="25" rx="1.1" ry="3.3" fill="#0b0b10"/>
+        <g stroke="#0b0a10" stroke-width="1.1">
+          <ellipse cx="25" cy="27" rx="4.8" ry="5.2" fill="url(#eyeBlack)"/>
+          <ellipse cx="41" cy="27" rx="4.8" ry="5.2" fill="url(#eyeBlack)"/>
+        </g>
+        <ellipse cx="25" cy="27.4" rx="1.5" ry="4" fill="#0b0a10"/><ellipse cx="41" cy="27.4" rx="1.5" ry="4" fill="#0b0a10"/>
+        <circle cx="23.4" cy="24.8" r="1.6" fill="#fff"/><circle cx="39.4" cy="24.8" r="1.6" fill="#fff"/>
       </g>
-      <path d="M28 31 H32 L30 33.5 Z" fill="#f59ac4"/>
-      <ellipse cx="16" cy="40" rx="7" ry="4.5" fill="#22222c" stroke="#7d6cc4" stroke-width="1.2"/>
-      <ellipse cx="44" cy="40" rx="7" ry="4.5" fill="#22222c" stroke="#7d6cc4" stroke-width="1.2"/>
+      <path d="M31 33 H35 C35 34.3 34 35.2 33 35.2 C32 35.2 31 34.3 31 33 Z" fill="#b06a83"/>
+      <g stroke="#d9d5ea" stroke-width=".7" opacity=".8" fill="none"><path d="M22 34 L8 33 M22 36 L9 38 M44 34 L58 33 M44 36 L57 38"/></g>
+      <g stroke="#0b0a10" stroke-width="1.5">
+        <ellipse cx="17" cy="45" rx="8" ry="5" fill="#2c2a37"/>
+        <ellipse cx="49" cy="45" rx="8" ry="5" fill="#2c2a37"/>
+      </g>
+      <path d="M14.5 43.5 V47 M19.5 43.5 V47 M46.5 43.5 V47 M51.5 43.5 V47" stroke="#0b0a10" stroke-width=".8"/>
     </symbol>
-    <symbol id="peek-tabby" viewBox="0 0 60 44">
-      <path d="M12 21 L10 2 L25 13 Z M48 21 L50 2 L35 13 Z" fill="#b97b42" stroke-linejoin="round"/>
-      <path d="M14 16 L13 7 L21 13 Z M46 16 L47 7 L39 13 Z" fill="#f59ac4" opacity=".75"/>
-      <path d="M10 26 C10 16 19 11 30 11 C41 11 50 16 50 26 L55 30 L50 32 L53 37 L45 37 C41 41 36 42 30 42 C24 42 19 41 15 37 L7 37 L10 32 L5 30 Z" fill="#b97b42"/>
-      <path d="M21 33 C24 38 27 39 30 39 C33 39 36 38 39 33 C36 35 33 36 30 36 C27 36 24 35 21 33 Z" fill="#f2dcb3"/>
-      <path d="M24 20 L26 15 L30 18 L34 15 L36 20" stroke="#6e4321" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-      <g class="blink late">
-        <ellipse cx="23" cy="26" rx="3.8" ry="4.2" fill="#9fd36a"/><ellipse cx="37" cy="26" rx="3.8" ry="4.2" fill="#9fd36a"/>
-        <ellipse cx="23" cy="26" rx="1.1" ry="3.3" fill="#1a1208"/><ellipse cx="37" cy="26" rx="1.1" ry="3.3" fill="#1a1208"/>
+    <symbol id="peek-tabby" viewBox="0 0 66 50">
+      <path d="M13 23 L10 2 L27 14 Z M53 23 L56 2 L39 14 Z" fill="#868b7c" stroke="#2b2433" stroke-width="1.6" stroke-linejoin="round"/>
+      <path d="M15 18 L13.5 7 L23 14 Z M51 18 L52.5 7 L43 14 Z" fill="#e8b0bb"/>
+      <path d="M15 17 L17 9 M51 17 L49 9" stroke="#fff" stroke-width="1" stroke-linecap="round"/>
+      <path d="M11 28 C11 18 21 12 33 12 C45 12 55 18 55 28 L61 32 L55 34 L59 39 L50 39 C46 43 40 44 33 44 C26 44 20 43 16 39 L7 39 L11 34 L5 32 Z" fill="#868b7c" stroke="#2b2433" stroke-width="1.6" stroke-linejoin="round"/>
+      <ellipse cx="25" cy="28" rx="7" ry="6" fill="#9a8e70" opacity=".75"/>
+      <ellipse cx="41" cy="28" rx="7" ry="6" fill="#9a8e70" opacity=".75"/>
+      <path d="M24 36 C26 40 29 41 33 41 C37 41 40 40 42 36 C39 37.5 36 38 33 38 C30 38 27 37.5 24 36 Z" fill="#f1ece3"/>
+      <ellipse cx="29" cy="36" rx="4.2" ry="2.8" fill="#f1ece3"/><ellipse cx="37" cy="36" rx="4.2" ry="2.8" fill="#f1ece3"/>
+      <g stroke="#1c1d1a" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M27 21 L29.5 15 L33 19 L36.5 15 L39 21"/>
+        <path d="M11 29 L17 30 M12 33 L17 32.5 M55 29 L49 30 M54 33 L49 32.5"/>
       </g>
-      <path d="M28 31 H32 L30 33.5 Z" fill="#e57fa8"/>
-      <ellipse cx="16" cy="40" rx="7.5" ry="4.5" fill="#f2dcb3"/>
-      <ellipse cx="44" cy="40" rx="7.5" ry="4.5" fill="#f2dcb3"/>
+      <g class="blink late">
+        <g stroke="#2b2433" stroke-width="1.1">
+          <ellipse cx="25" cy="28" rx="4.8" ry="5.2" fill="url(#eyeTabby)"/>
+          <ellipse cx="41" cy="28" rx="4.8" ry="5.2" fill="url(#eyeTabby)"/>
+        </g>
+        <ellipse cx="25" cy="28.4" rx="1.7" ry="4" fill="#141018"/><ellipse cx="41" cy="28.4" rx="1.7" ry="4" fill="#141018"/>
+        <circle cx="23.4" cy="25.8" r="1.6" fill="#fff"/><circle cx="39.4" cy="25.8" r="1.6" fill="#fff"/>
+      </g>
+      <path d="M31 33 H35 C35 34.3 34 35.2 33 35.2 C32 35.2 31 34.3 31 33 Z" fill="#e3a0a3" stroke="#2b2433" stroke-width=".7"/>
+      <g stroke="#fff" stroke-width=".8" fill="none"><path d="M24 36 L8 34 M24 38 L9 41 M42 36 L58 34 M42 38 L57 41"/></g>
+      <g stroke="#2b2433" stroke-width="1.5">
+        <ellipse cx="17" cy="45" rx="8.5" ry="5" fill="#ece6da"/>
+        <ellipse cx="49" cy="45" rx="8.5" ry="5" fill="#ece6da"/>
+      </g>
+      <path d="M14.5 43.5 V47 M19.5 43.5 V47 M46.5 43.5 V47 M51.5 43.5 V47" stroke="#2b2433" stroke-width=".8"/>
     </symbol>
   </defs>
 </svg>
@@ -249,27 +366,37 @@
 
 <main>
   <header>
-    <div class="moon-wrap" aria-hidden="true">
-      <svg viewBox="0 0 120 120">
-        <defs>
-          <radialGradient id="moonFill" cx="40%" cy="35%" r="70%">
-            <stop offset="0%" stop-color="#fffbe6"/>
-            <stop offset="60%" stop-color="#f7d774"/>
-            <stop offset="100%" stop-color="#e0b13f"/>
-          </radialGradient>
-        </defs>
-        <path d="M72 10a50 50 0 1 0 38 74A42 42 0 1 1 72 10z" fill="url(#moonFill)"/>
-        <g fill="#ff8fc8">
-          <path d="M96 22l2.4 6.6L105 31l-6.6 2.4L96 40l-2.4-6.6L87 31l6.6-2.4z"/>
+    <div class="burst" aria-hidden="true"></div>
+    <div class="brooch" aria-hidden="true">
+      <svg viewBox="0 0 150 150">
+        <!-- side wings -->
+        <g fill="#fff" stroke="#1f2f6b" stroke-width="2.2" stroke-linejoin="round">
+          <path d="M30 70 C14 58 2 62 0 70 C8 72 12 76 14 82 C20 80 26 80 32 84 Z"/>
+          <path d="M120 70 C136 58 148 62 150 70 C142 72 138 76 136 82 C130 80 124 80 118 84 Z"/>
         </g>
-        <g fill="#fff">
-          <path d="M84 52l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z"/>
+        <path d="M8 69 C16 68 22 72 28 76 M142 69 C134 68 128 72 122 76" stroke="#a9b8ff" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <!-- compact -->
+        <circle cx="75" cy="75" r="50" fill="url(#goldRing)" stroke="#1f2f6b" stroke-width="3"/>
+        <circle cx="75" cy="75" r="40" fill="#ffb3d4" stroke="#1f2f6b" stroke-width="2.2"/>
+        <circle cx="75" cy="75" r="40" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="2 6" opacity=".7"/>
+        <path d="M84 47 A27 27 0 1 0 101 90 A22 22 0 1 1 84 47 Z" fill="url(#goldRing)" stroke="#1f2f6b" stroke-width="2.2" stroke-linejoin="round"/>
+        <g transform="translate(91 64)"><use href="#spark" x="-8" y="-8" width="16" height="16" fill="#fff"/></g>
+        <!-- four gems -->
+        <g stroke="#1f2f6b" stroke-width="2">
+          <circle cx="75" cy="25" r="7" fill="#e8344e"/>
+          <circle cx="125" cy="75" r="7" fill="#5aa0ff"/>
+          <circle cx="75" cy="125" r="7" fill="#4fd08a"/>
+          <circle cx="25" cy="75" r="7" fill="#ff9a3c"/>
         </g>
+        <g fill="#fff" opacity=".85">
+          <circle cx="73" cy="23" r="2"/><circle cx="123" cy="73" r="2"/><circle cx="73" cy="123" r="2"/><circle cx="23" cy="73" r="2"/>
+        </g>
+        <path d="M50 52 C55 44 64 39 72 38" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/>
       </svg>
     </div>
     <h1>Moonlit Pages</h1>
-    <p class="tagline">Little tools and study pages, lit by moonlight</p>
-    <div class="ribbon">&#9733; pick a page &#9733;</div>
+    <div class="kana"><span>ムーンリット・ページ</span></div>
+    <p class="tagline">&#9734; Little tools and study pages &#9734;</p>
   </header>
 
   <section class="grid" id="grid" aria-live="polite">
@@ -279,17 +406,18 @@
   <footer>
     <svg class="cat-scene" viewBox="0 0 200 128" role="img" aria-label="A black cat and a tabby cat sitting together, their tails making a heart">
       <!-- tails meet in a heart behind the cats -->
-      <path d="M100 120 C76 102 74 70 89 68 C96 67 100 73 100 80" fill="none" stroke="#17171f" stroke-width="7" stroke-linecap="round"/>
-      <path d="M100 120 C76 102 74 70 89 68 C96 67 100 73 100 80" fill="none" stroke="#7d6cc4" stroke-width="1" stroke-linecap="round" opacity=".7" transform="translate(-3.5,0)"/>
-      <path d="M100 120 C124 102 126 70 111 68 C104 67 100 73 100 80" fill="none" stroke="#b97b42" stroke-width="11" stroke-linecap="round"/>
-      <path d="M100 120 C124 102 126 70 111 68 C104 67 100 73 100 80" fill="none" stroke="#6e4321" stroke-width="11" stroke-dasharray="4 7"/>
+      <path d="M100 120 C76 102 74 70 89 68 C96 67 100 73 100 80" fill="none" stroke="#0b0a10" stroke-width="9.5" stroke-linecap="round"/>
+      <path d="M100 120 C76 102 74 70 89 68 C96 67 100 73 100 80" fill="none" stroke="#23212d" stroke-width="6.5" stroke-linecap="round"/>
+      <path d="M100 120 C124 102 126 70 111 68 C104 67 100 73 100 80" fill="none" stroke="#2b2433" stroke-width="13.5" stroke-linecap="round"/>
+      <path d="M100 120 C124 102 126 70 111 68 C104 67 100 73 100 80" fill="none" stroke="#868b7c" stroke-width="10.5" stroke-linecap="round"/>
+      <path d="M100 120 C124 102 126 70 111 68 C104 67 100 73 100 80" fill="none" stroke="#1c1d1a" stroke-width="10.5" stroke-dasharray="3.5 6.5"/>
       <use href="#cat-black" x="8" y="8" width="88" height="106"/>
       <use href="#cat-tabby" x="104" y="4" width="92" height="110"/>
-      <path class="float-heart" d="M100 58 c-3-4-9-1-6 3 l6 6 6-6 c3-4-3-7-6-3z" fill="#ff8fc8"/>
-      <path class="float-heart h2" d="M108 62 c-2-3-6-1-4 2 l4 4 4-4 c2-3-2-5-4-2z" fill="#f7d774"/>
+      <path class="float-heart" d="M100 58 c-3-4-9-1-6 3 l6 6 6-6 c3-4-3-7-6-3z" fill="#ff6fb0" stroke="#1f2f6b" stroke-width="1"/>
+      <path class="float-heart h2" d="M108 62 c-2-3-6-1-4 2 l4 4 4-4 c2-3-2-5-4-2z" fill="#ffd24a" stroke="#1f2f6b" stroke-width="1"/>
     </svg>
-    <p class="cat-caption">Watched over by two cats &#9829;</p>
-    <p>Pages appear here on their own when a new GitHub Pages site goes live.</p>
+    <div class="cat-caption">&#9829; Watched over by two cats &#9829;</div>
+    <p class="small">Pages appear here on their own when a new GitHub Pages site goes live.</p>
   </footer>
 </main>
 
@@ -309,7 +437,7 @@
   // Shown if GitHub's API can't be reached (offline or rate limited).
   const FALLBACK = ['history-timeline', 'case-cover-maker', 'japanese-study-guide'];
 
-  const ACCENTS = ['#ff8fc8', '#7fb8ff', '#ff6b7a', '#7ee0a8', '#ffb35c', '#b48cff'];
+  const ACCENTS = ['#ff8ec2', '#8fa6ff', '#ff6b7f', '#5fd39a', '#ffb35c', '#b48cff'];
 
   const ICONS = {
     star: '<path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 21.2l1.6-7L2 9.5l7.1-.6z"/>',
@@ -329,7 +457,7 @@
     return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   }
 
-  function render(sites, note) {
+  function render(sites) {
     const grid = document.getElementById('grid');
     if (!sites.length) {
       grid.innerHTML = '<div class="status">No pages yet. The moon is waiting.</div>';
@@ -350,14 +478,17 @@
         : '<svg class="peek left" aria-hidden="true"><use href="#peek-tabby"/></svg>';
       return `<a class="card" href="${url}" style="--accent:${accent};--i:${(i * 0.08).toFixed(2)}s">
         ${peek}
-        <div class="card-top">
-          <div class="gem"><svg viewBox="0 0 24 24" aria-hidden="true">${icon}</svg></div>
-          <h2>${escapeHtml(title)}</h2>
+        <div class="collar"><svg class="bow" aria-hidden="true"><use href="#bow"/></svg></div>
+        <div class="card-body">
+          <div class="card-top">
+            <div class="gem"><svg viewBox="0 0 24 24" aria-hidden="true">${icon}</svg></div>
+            <h2>${escapeHtml(title)}</h2>
+          </div>
+          <p>${escapeHtml(blurb)}</p>
+          <div class="meta"><span>${updated}</span><span class="go">Open &#9734;</span></div>
         </div>
-        <p>${escapeHtml(blurb)}</p>
-        <div class="meta"><span>${updated}</span><span class="go">Open &#9734;</span></div>
       </a>`;
-    }).join('') + (note ? `<div class="status">${note}</div>` : '');
+    }).join('');
   }
 
   async function load() {
@@ -371,18 +502,20 @@
         !HIDE.includes(r.name));
       render(sites);
     } catch (e) {
-      render(FALLBACK.map(name => ({ name })), '');
+      render(FALLBACK.map(name => ({ name })));
     }
   }
 
-  // star field
+  // sparkles
   (function makeSky() {
     const sky = document.getElementById('sky');
-    const count = Math.round(Math.min(window.innerWidth, 1400) / 9);
+    const colors = ['#fff', '#fff', '#fff', '#ffe27a', '#ffc4df'];
+    const count = Math.round(Math.min(window.innerWidth, 1400) / 24);
     let html = '';
     for (let i = 0; i < count; i++) {
-      const big = Math.random() < 0.08;
-      html += `<span class="star${big ? ' big' : ''}" style="left:${Math.random() * 100}%;top:${Math.random() * 100}%;--d:${(2 + Math.random() * 4).toFixed(1)}s;--delay:${(Math.random() * 4).toFixed(1)}s"></span>`;
+      const size = Math.random() < 0.15 ? 18 + Math.random() * 10 : 6 + Math.random() * 8;
+      const color = colors[Math.floor(Math.random() * colors.length)];
+      html += `<span class="sparkle" style="left:${Math.random() * 100}%;top:${Math.random() * 100}%;--s:${size.toFixed(0)}px;--d:${(2.5 + Math.random() * 3.5).toFixed(1)}s;--delay:${(Math.random() * 4).toFixed(1)}s"><svg><use href="#spark" fill="${color}"/></svg></span>`;
     }
     sky.innerHTML = html;
   })();
