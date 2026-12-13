@@ -3,181 +3,166 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Moonlit Pages</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 56 C10 40 4 28 10 18 C16 9 28 11 32 20 C36 11 48 9 54 18 C60 28 54 40 32 56Z' fill='%237fc8ff' stroke='%23e8f4ff' stroke-width='3'/%3E%3C/svg%3E">
+<title>Menu · sgendelsman.github.io</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='14' width='56' height='36' rx='18' fill='%23061a5c' stroke='%232f7bff' stroke-width='4'/%3E%3Ctext x='32' y='39' font-family='Arial' font-weight='900' font-style='italic' font-size='18' fill='white' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Marcellus&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,500;0,600;0,700;1,700;1,800;1,900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <style>
   :root {
-    --void: #040716;
-    --deep: #0b1640;
-    --blue: #2f6fe0;
-    --sky: #7fc8ff;
-    --ice: #e8f4ff;
-    --gold: #ffe9a8;
-    --gold-deep: #e8c25a;
+    --neon: #2f7bff;
+    --neon-soft: #6aa6ff;
+    --navy: #04103a;
+    --void: #020718;
+    --orange: #ff9a2e;
+    --yellow: #ffe14d;
+    --cyan: #5fd6ff;
+    --green: #39e85f;
+    --text-blue: #8fb8ff;
+    --sel: #ff4a2a;
   }
   * { box-sizing: border-box; }
-  html { background: var(--void); }
-  html, body { margin: 0; min-height: 100vh; }
-  body {
-    font-family: 'Nunito Sans', system-ui, sans-serif;
-    color: var(--ice);
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+  body { font-family: 'Exo 2', system-ui, sans-serif; color: #fff; }
+
+  /* the screen is drawn at 1280x720 and scaled to fit the window */
+  #screen {
+    position: absolute; left: 50%; top: 50%; width: 1280px; height: 720px;
+    transform-origin: center center; overflow: hidden;
     background:
-      radial-gradient(ellipse at 70% 110%, rgba(80,150,255,.35), transparent 55%),
-      radial-gradient(ellipse at 50% -10%, rgba(120,170,255,.28), transparent 50%),
-      linear-gradient(180deg, #0a1236 0%, #050a22 55%, #02040e 100%);
-    background-attachment: fixed;
-    overflow-x: hidden;
+      radial-gradient(ellipse at 62% 38%, rgba(40,90,200,.45), transparent 55%),
+      radial-gradient(ellipse at 10% 100%, rgba(20,60,180,.5), transparent 45%),
+      linear-gradient(180deg, #071a5a 0%, #040f3c 45%, #020718 100%);
+  }
+  /* CRT-ish scanlines */
+  #screen::after {
+    content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 50;
+    background: repeating-linear-gradient(180deg, rgba(255,255,255,.035) 0 1px, transparent 1px 3px);
+    mix-blend-mode: screen;
   }
 
-  /* light shafts from above */
-  .shafts { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
-  .shaft {
-    position: absolute; top: -20%; width: 120px; height: 140%;
-    background: linear-gradient(180deg, rgba(190,220,255,.22), rgba(190,220,255,0) 75%);
-    filter: blur(14px); transform-origin: top center;
-    animation: sway 14s ease-in-out infinite alternate;
+  /* field behind the party: soft night with drifting lights */
+  .field {
+    position: absolute; left: 156px; top: 66px; width: 1090px; height: 488px; border-radius: 26px; overflow: hidden;
+    background:
+      radial-gradient(ellipse at 58% 88%, rgba(140,190,255,.35), transparent 40%),
+      radial-gradient(circle at 80% 30%, rgba(255,200,120,.18), transparent 25%),
+      linear-gradient(180deg, #13245e 0%, #0b1a4a 60%, #0a1640 100%);
+    opacity: .92;
   }
-  @keyframes sway { from { transform: rotate(var(--r)) translateX(0); opacity: .5; } to { transform: rotate(calc(var(--r) + 4deg)) translateX(30px); opacity: 1; } }
+  .field::before { /* blurred far-away shapes */
+    content: ''; position: absolute; inset: -40px; filter: blur(18px); opacity: .55;
+    background:
+      radial-gradient(ellipse 160px 260px at 18% 60%, #22357a, transparent 70%),
+      radial-gradient(ellipse 220px 140px at 88% 78%, #1d2f70, transparent 70%),
+      radial-gradient(ellipse 120px 200px at 70% 20%, #2a3f8a, transparent 70%);
+  }
+  .bokeh { position: absolute; border-radius: 50%; filter: blur(2px); animation: drift var(--d) ease-in-out infinite alternate; }
+  @keyframes drift { from { transform: translate(0,0); opacity: .35; } to { transform: translate(var(--dx), var(--dy)); opacity: .9; } }
 
-  /* rising motes of light */
-  #motes { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
-  .mote {
-    position: absolute; bottom: -10px; width: var(--s); height: var(--s); border-radius: 50%;
-    background: radial-gradient(circle, #fff 0%, var(--sky) 45%, transparent 70%);
-    animation: riseMote var(--d) linear infinite; animation-delay: var(--delay);
-    opacity: 0;
-  }
-  @keyframes riseMote {
-    0% { transform: translate(0, 0); opacity: 0; }
-    10% { opacity: .9; }
-    80% { opacity: .6; }
-    100% { transform: translate(var(--dx), -105vh); opacity: 0; }
+  /* neon frame lines */
+  .frame { position: absolute; inset: 0; pointer-events: none; z-index: 5; }
+  .frame svg { width: 100%; height: 100%; }
+  .glow { filter: drop-shadow(0 0 6px rgba(47,123,255,.9)) drop-shadow(0 0 14px rgba(47,123,255,.6)); }
+
+  /* MENU tab */
+  .tab {
+    position: absolute; left: 70px; top: 14px; width: 232px; height: 46px; z-index: 6;
+    border-radius: 23px; border: 3px solid var(--neon);
+    background: linear-gradient(180deg, #0b2a8a, #061654);
+    box-shadow: 0 0 12px rgba(47,123,255,.9), inset 0 0 10px rgba(47,123,255,.6);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 900; font-style: italic; font-size: 30px; letter-spacing: .14em; color: #fff;
+    text-shadow: 0 0 8px rgba(120,180,255,.9);
   }
 
-  .screen {
-    position: relative; z-index: 1; min-height: 100vh;
-    max-width: 1180px; margin: 0 auto; padding: 48px 28px 32px;
-    display: grid; grid-template-columns: minmax(300px, 420px) 1fr; gap: 28px 40px;
-    grid-template-areas: "title stage" "menu stage" "info stage";
-    grid-template-rows: auto auto 1fr;
+  .location {
+    position: absolute; right: 40px; top: 36px; z-index: 6;
+    font-weight: 700; font-size: 22px; color: var(--orange); letter-spacing: .02em;
+    text-shadow: 0 0 6px rgba(255,140,40,.45);
   }
 
-  .title { grid-area: title; }
-  .title h1 {
-    font-family: 'Cinzel', serif; font-weight: 700; margin: 0;
-    font-size: clamp(2rem, 4.4vw, 3rem); letter-spacing: .06em; line-height: 1.05;
-    background: linear-gradient(180deg, #ffffff 0%, var(--gold) 55%, var(--gold-deep) 100%);
-    -webkit-background-clip: text; background-clip: text; color: transparent;
-    filter: drop-shadow(0 0 14px rgba(127,200,255,.55)) drop-shadow(0 2px 0 rgba(0,0,0,.6));
-  }
-  .title .sub {
-    margin-top: 10px; display: flex; align-items: center; gap: 10px;
-    font-family: 'Marcellus', serif; font-size: .95rem; letter-spacing: .32em; text-transform: uppercase; color: var(--sky);
-  }
-  .title .sub::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, var(--sky), transparent); }
-
-  /* command menu */
-  .menu { grid-area: menu; list-style: none; margin: 0; padding: 0 0 0 38px; display: flex; flex-direction: column; gap: 12px; }
+  /* command list */
+  .commands { position: absolute; left: 222px; top: 128px; width: 270px; margin: 0; padding: 0; list-style: none; z-index: 8; display: flex; flex-direction: column; gap: 4px; }
   .cmd {
-    position: relative; display: flex; align-items: center; gap: 14px;
-    height: 52px; padding: 0 26px 0 18px;
-    font-family: 'Marcellus', serif; font-size: 1.28rem; letter-spacing: .04em;
-    color: var(--ice); text-decoration: none;
-    background: linear-gradient(90deg, rgba(30,70,170,.88) 0%, rgba(22,46,120,.55) 70%, rgba(15,30,80,.15) 100%);
-    border: 1.5px solid rgba(150,200,255,.45); border-left-width: 4px;
-    border-radius: 6px 30px 30px 6px;
-    box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 4px 14px rgba(0,0,0,.35);
-    transition: transform .18s ease, background .18s ease, box-shadow .18s ease, color .18s ease;
-    opacity: 0; animation: slideIn .45s ease forwards; animation-delay: var(--i);
+    position: relative; display: flex; align-items: center; justify-content: space-between;
+    height: 38px; padding: 0 12px 0 14px; text-decoration: none;
+    font-weight: 600; font-size: 22px; color: #f2f2f2; letter-spacing: .01em;
+    background: linear-gradient(180deg, #4a4a4e 0%, #1e1e22 48%, #0c0c0f 100%);
+    border: 2px solid #8d8d94; border-radius: 4px 12px 12px 4px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 2px 4px rgba(0,0,0,.6);
     outline: none;
   }
-  @keyframes slideIn { from { opacity: 0; transform: translateX(-24px); } to { opacity: 1; transform: none; } }
-  .cmd .icon { width: 24px; height: 24px; flex: none; fill: var(--sky); filter: drop-shadow(0 0 4px rgba(127,200,255,.7)); transition: fill .18s ease; }
+  .cmd .label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-shadow: 0 1px 0 #000; }
   .cmd.active {
-    transform: translateX(10px);
-    color: var(--gold);
-    background: linear-gradient(90deg, rgba(80,150,255,.95) 0%, rgba(40,90,210,.75) 60%, rgba(20,45,120,.25) 100%);
-    border-color: rgba(220,240,255,.95);
-    box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 0 22px rgba(127,200,255,.65), 0 4px 14px rgba(0,0,0,.35);
+    border-color: var(--sel);
+    background: linear-gradient(180deg, #5c4a48 0%, #2a1c1a 50%, #140c0b 100%);
+    box-shadow: 0 0 8px rgba(255,74,42,.85), 0 0 18px rgba(255,74,42,.45), inset 0 1px 0 rgba(255,255,255,.3);
   }
-  .cmd.active .icon { fill: var(--gold); }
-  .cmd::after {
-    content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
-    background: linear-gradient(100deg, transparent 30%, rgba(255,255,255,.35) 45%, transparent 60%);
-    background-size: 250% 100%; background-position: 120% 0; opacity: 0;
+  .new {
+    flex: none; margin-left: 8px; font-style: italic; font-weight: 900; font-size: 15px; color: var(--yellow);
+    -webkit-text-stroke: 3px #6b3b00; paint-order: stroke fill; letter-spacing: .04em;
   }
-  .cmd.active::after { opacity: 1; animation: shine 2.6s ease-in-out infinite; }
-  @keyframes shine { from { background-position: 120% 0; } to { background-position: -120% 0; } }
+  .paw {
+    position: absolute; left: -58px; top: 50%; width: 52px; height: 34px; margin-top: -17px;
+    opacity: 0; pointer-events: none;
+  }
+  .cmd.active .paw { opacity: 1; animation: poke .55s ease-in-out infinite alternate; }
+  @keyframes poke { from { transform: translateX(-5px); } to { transform: translateX(2px); } }
 
-  /* the pointer that points at the selected command */
-  .pointer {
-    position: absolute; left: -42px; top: 50%; width: 34px; height: 24px; margin-top: -12px;
-    opacity: 0; pointer-events: none; transition: opacity .15s;
-  }
-  .cmd.active .pointer { opacity: 1; animation: bob .7s ease-in-out infinite alternate; }
-  @keyframes bob { from { transform: translateX(-4px); } to { transform: translateX(3px); } }
-
-  /* info box */
-  .info {
-    grid-area: info; align-self: start; position: relative;
-    min-height: 140px; padding: 20px 22px 18px;
-    background: linear-gradient(180deg, rgba(20,40,110,.78), rgba(8,16,50,.85));
-    border: 1.5px solid rgba(150,200,255,.5); border-radius: 14px;
-    box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 10px 30px rgba(0,0,0,.45);
-  }
-  .info::before {
-    content: ''; position: absolute; left: 18px; right: 18px; top: -1.5px; height: 2px;
-    background: linear-gradient(90deg, transparent, var(--sky), #fff, var(--sky), transparent);
-  }
-  .info h2 { margin: 0 0 8px; font-family: 'Cinzel', serif; font-size: 1.15rem; letter-spacing: .06em; color: var(--gold); }
-  .info p { margin: 0; line-height: 1.55; color: #cfe2ff; }
-  .info .foot { margin-top: 14px; display: flex; justify-content: space-between; align-items: center; font-size: .85rem; color: #8fb3e8; }
-  .key {
-    display: inline-flex; align-items: center; justify-content: center; min-width: 26px; height: 22px; padding: 0 6px;
-    margin: 0 2px; border-radius: 5px; border: 1px solid rgba(180,215,255,.7);
-    background: rgba(127,200,255,.15); color: var(--ice); font-size: .75rem; font-weight: 700;
-  }
-  .peek { position: absolute; top: -42px; right: 26px; width: 66px; height: 50px; pointer-events: none; transition: transform .3s cubic-bezier(.3,1.6,.5,1); }
-
-  /* stage: stained-glass platform with the cats */
-  .stage { grid-area: stage; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; min-height: 520px; }
-  .platform-wrap { position: relative; width: min(560px, 100%); aspect-ratio: 1; margin-top: -180px; perspective: 900px; }
-  .platform {
-    position: absolute; inset: 0; transform: rotateX(64deg);
-    filter: drop-shadow(0 0 30px rgba(127,200,255,.55));
-    animation: turn 120s linear infinite;
-  }
-  .platform svg { width: 100%; height: 100%; display: block; }
-  @keyframes turn { from { transform: rotateX(64deg) rotateZ(0); } to { transform: rotateX(64deg) rotateZ(360deg); } }
-  .glow-under {
-    position: absolute; left: 10%; right: 10%; bottom: 18%; height: 30%;
-    background: radial-gradient(ellipse, rgba(127,200,255,.45), transparent 70%); filter: blur(10px);
-  }
-  .cat-scene { position: relative; z-index: 2; display: block; width: 300px; max-width: 70%; overflow: visible; margin-bottom: -246px; }
-  .cat-scene .float-heart { animation: drift 4s ease-in infinite; opacity: 0; transform-box: fill-box; }
+  /* party in the field */
+  .party { position: absolute; left: 540px; top: 90px; width: 560px; height: 300px; z-index: 4; display: flex; justify-content: center; align-items: flex-end; }
+  .party .shadow { position: absolute; left: 90px; right: 90px; bottom: 2px; height: 30px; border-radius: 50%; background: radial-gradient(ellipse, rgba(0,0,0,.55), transparent 70%); }
+  .cat-scene { position: relative; width: 450px; overflow: visible; filter: drop-shadow(0 0 12px rgba(120,170,255,.35)); }
+  .cat-scene .float-heart { animation: rise 4s ease-in infinite; opacity: 0; transform-box: fill-box; }
   .cat-scene .float-heart.h2 { animation-delay: 2s; }
-  @keyframes drift { 0% { opacity: 0; transform: translateY(0) scale(.6); } 20% { opacity: 1; } 100% { opacity: 0; transform: translateY(-34px) scale(1); } }
-  .caption { position: relative; z-index: 2; margin-top: -90px; font-family: 'Marcellus', serif; letter-spacing: .2em; text-transform: uppercase; font-size: .8rem; color: #9fc4f5; text-align: center; }
-
+  @keyframes rise { 0% { opacity: 0; transform: translateY(0) scale(.6); } 20% { opacity: 1; } 100% { opacity: 0; transform: translateY(-34px) scale(1); } }
   .blink { transform-box: fill-box; transform-origin: center; animation: blink 5s infinite; }
   .blink.late { animation-delay: 1.7s; }
   @keyframes blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
 
-  .status { font-family: 'Marcellus', serif; color: #9fc4f5; padding: 10px 0; }
+  /* party status cards */
+  .cards { position: absolute; left: 520px; top: 416px; z-index: 9; display: flex; gap: 8px; }
+  .card { width: 208px; font-family: 'Share Tech Mono', monospace; }
+  .card .name {
+    height: 32px; display: flex; align-items: center; justify-content: center;
+    font-family: 'Exo 2', sans-serif; font-weight: 600; font-size: 20px; color: #fff;
+    background: linear-gradient(180deg, #55555a, #222226 55%, #111114);
+    border: 2px solid #8d8d94; border-bottom: none; border-radius: 6px 6px 0 0;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+  }
+  .card .stats { background: rgba(0,0,0,.88); border: 2px solid #8d8d94; padding: 4px 10px 6px; font-size: 21px; line-height: 1.12; }
+  .row { display: flex; justify-content: space-between; position: relative; }
+  .row .k { color: var(--green); }
+  .row .v { color: var(--green); }
+  .row.lv .k, .row.lv .v { color: #b6f03c; }
+  .row.mp .k, .row.mp .v { color: var(--cyan); }
+  .row.hp::after, .row.mp::after {
+    content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; border-radius: 2px;
+    background: linear-gradient(90deg, currentColor var(--fill), rgba(255,255,255,.15) var(--fill));
+  }
+  .row.hp { color: var(--green); }
+  .row.mp { color: var(--cyan); }
 
-  @media (max-width: 820px) {
-    .screen { grid-template-columns: 1fr; grid-template-areas: "title" "menu" "info" "stage"; padding-top: 32px; }
-    .stage { min-height: 400px; }
-    .platform-wrap { margin-top: -120px; }
-    .cat-scene { margin-bottom: -190px; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { animation: none !important; transition: none !important; }
-    .cmd { opacity: 1; }
-  }
+  /* bottom-left counters */
+  .counters { position: absolute; left: 0; top: 572px; width: 268px; height: 148px; z-index: 6; padding: 14px 0 0 30px; }
+  .counters .lab { font-weight: 900; font-style: italic; font-size: 22px; letter-spacing: .08em; }
+  .counters .lab.o { color: var(--orange); text-shadow: 0 0 6px rgba(255,140,40,.5); }
+  .counters .lab.b { color: var(--neon-soft); text-shadow: 0 0 6px rgba(80,140,255,.7); margin-top: 4px; }
+  .counters .num { font-weight: 800; font-style: italic; font-size: 34px; text-align: right; width: 190px; line-height: 1; margin-top: -4px; }
+  .counters .num.y { color: var(--yellow); text-shadow: 0 0 6px rgba(255,220,60,.4); }
+  .counters .num.c { color: var(--cyan); text-shadow: 0 0 6px rgba(80,210,255,.5); font-family: 'Exo 2'; }
+
+  /* description bar */
+  .desc { position: absolute; left: 300px; top: 588px; width: 760px; z-index: 6; font-weight: 600; font-size: 28px; line-height: 1.32; color: var(--text-blue); text-shadow: 0 0 6px rgba(80,140,255,.35); }
+  .desc .when { display: block; margin-top: 6px; font-size: 17px; color: #5f84c8; font-weight: 500; }
+  .hint { position: absolute; right: 200px; bottom: 14px; z-index: 6; font-size: 14px; color: #5f84c8; font-weight: 600; letter-spacing: .04em; }
+  .hint b { display: inline-block; min-width: 22px; padding: 0 5px; margin: 0 2px; text-align: center; border: 1px solid #5f84c8; border-radius: 4px; color: #a9c6ff; }
+
+  /* paw emblem, bottom right */
+  .emblem { position: absolute; right: -30px; bottom: -40px; width: 230px; height: 230px; z-index: 4; opacity: .55; }
+
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; } }
 </style>
 </head>
 <body>
@@ -196,22 +181,16 @@
       <stop offset="85%" stop-color="#b7cf5a"/>
       <stop offset="100%" stop-color="#8ea23c"/>
     </radialGradient>
-    <linearGradient id="pointerFill" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#ffffff"/>
-      <stop offset="100%" stop-color="#ffe9a8"/>
-    </linearGradient>
-    <radialGradient id="centerGlass" cx="50%" cy="45%" r="60%">
-      <stop offset="0%" stop-color="#f4fbff"/>
-      <stop offset="55%" stop-color="#b9dcff"/>
-      <stop offset="100%" stop-color="#5f9ae8"/>
-    </radialGradient>
     <symbol id="spark" viewBox="-10 -10 20 20">
       <path d="M0 -10 C1 -2 2 -1 10 0 C2 1 1 2 0 10 C-1 2 -2 1 -10 0 C-2 -1 -1 -2 0 -10Z"/>
     </symbol>
-    <!-- menu pointer: a simple arrow with a heart cut-out -->
-    <symbol id="pointer" viewBox="0 0 34 24">
-      <path d="M2 6 H18 L18 1 L32 12 L18 23 L18 18 H2 Q0 12 2 6 Z" fill="url(#pointerFill)" stroke="#2a4a9a" stroke-width="1.6" stroke-linejoin="round"/>
-      <path d="M10 15.5 C6.5 13 6 10.5 7.6 9.4 C9 8.5 10 9.4 10 10.4 C10 9.4 11 8.5 12.4 9.4 C14 10.5 13.5 13 10 15.5 Z" fill="#5d9ff0"/>
+    <!-- pointer: a white cat paw reaching right -->
+    <symbol id="paw" viewBox="0 0 52 34">
+      <path d="M2 12 H22 L22 22 H2 Q0 17 2 12 Z" fill="#f4f4f6" stroke="#222" stroke-width="1.6" stroke-linejoin="round"/>
+      <path d="M20 8 C20 3 25 1 30 2 C34 0 39 1 41 4 C45 4 49 7 49 11 C51 14 51 20 48 23 C48 28 43 32 37 31 C31 33 24 31 21 27 Z" fill="#fafafa" stroke="#222" stroke-width="1.8" stroke-linejoin="round"/>
+      <path d="M30 2 C29 6 30 9 31 11 M41 4 C39 8 39 11 40 13 M49 11 C46 13 45 15 45 17" stroke="#aaa" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+      <ellipse cx="34" cy="21" rx="6" ry="4.5" fill="#f5a9bd"/>
+      <circle cx="44" cy="17" r="2.2" fill="#f5a9bd"/><circle cx="43" cy="24.5" r="2.2" fill="#f5a9bd"/><circle cx="27" cy="25" r="2" fill="#f5a9bd"/>
     </symbol>
     <!-- Black short-haired cat, sitting. 100 x 120 -->
     <symbol id="cat-black" viewBox="0 0 100 120">
@@ -311,88 +290,47 @@
     </symbol>
 
     
-    <symbol id="peek-black" viewBox="0 0 66 50">
-      <path d="M14 22 L12 3 L26 14 Z M52 22 L54 3 L40 14 Z" fill="#23212d" stroke="#0b0a10" stroke-width="1.6" stroke-linejoin="round"/>
-      <path d="M16 17 L15 8 L23 14 Z M50 17 L51 8 L43 14 Z" fill="#d690a8"/>
-      <ellipse cx="33" cy="28" rx="21" ry="16.5" fill="#23212d" stroke="#0b0a10" stroke-width="1.6"/>
-      <path d="M14 24 C15 17 22 13 29 12.5 C23 15 18 19 17 25 Z" fill="#46435a" opacity=".85"/>
-      <g class="blink">
-        <g stroke="#0b0a10" stroke-width="1.1">
-          <ellipse cx="25" cy="27" rx="4.8" ry="5.2" fill="url(#eyeBlack)"/>
-          <ellipse cx="41" cy="27" rx="4.8" ry="5.2" fill="url(#eyeBlack)"/>
-        </g>
-        <ellipse cx="25" cy="27.4" rx="1.5" ry="4" fill="#0b0a10"/><ellipse cx="41" cy="27.4" rx="1.5" ry="4" fill="#0b0a10"/>
-        <circle cx="23.4" cy="24.8" r="1.6" fill="#fff"/><circle cx="39.4" cy="24.8" r="1.6" fill="#fff"/>
-      </g>
-      <path d="M31 33 H35 C35 34.3 34 35.2 33 35.2 C32 35.2 31 34.3 31 33 Z" fill="#b06a83"/>
-      <g stroke="#d9d5ea" stroke-width=".7" opacity=".8" fill="none"><path d="M22 34 L8 33 M22 36 L9 38 M44 34 L58 33 M44 36 L57 38"/></g>
-      <g stroke="#0b0a10" stroke-width="1.5">
-        <ellipse cx="17" cy="45" rx="8" ry="5" fill="#2c2a37"/>
-        <ellipse cx="49" cy="45" rx="8" ry="5" fill="#2c2a37"/>
-      </g>
-      <path d="M14.5 43.5 V47 M19.5 43.5 V47 M46.5 43.5 V47 M51.5 43.5 V47" stroke="#0b0a10" stroke-width=".8"/>
-    </symbol>
-    <symbol id="peek-tabby" viewBox="0 0 66 50">
-      <path d="M13 23 L10 2 L27 14 Z M53 23 L56 2 L39 14 Z" fill="#6b5e50" stroke="#2b2433" stroke-width="1.6" stroke-linejoin="round"/>
-      <path d="M15 18 L13.5 7 L23 14 Z M51 18 L52.5 7 L43 14 Z" fill="#e8b0bb"/>
-      <path d="M15 17 L17 9 M51 17 L49 9" stroke="#fff" stroke-width="1" stroke-linecap="round"/>
-      <path d="M11 28 C11 18 21 12 33 12 C45 12 55 18 55 28 L61 32 L55 34 L59 39 L50 39 C46 43 40 44 33 44 C26 44 20 43 16 39 L7 39 L11 34 L5 32 Z" fill="#6b5e50" stroke="#2b2433" stroke-width="1.6" stroke-linejoin="round"/>
-      <ellipse cx="25" cy="28" rx="7" ry="6" fill="#b89b73" opacity=".75"/>
-      <ellipse cx="41" cy="28" rx="7" ry="6" fill="#b89b73" opacity=".75"/>
-      <path d="M24 36 C26 40 29 41 33 41 C37 41 40 40 42 36 C39 37.5 36 38 33 38 C30 38 27 37.5 24 36 Z" fill="#f1ece3"/>
-      <ellipse cx="29" cy="36" rx="4.2" ry="2.8" fill="#f1ece3"/><ellipse cx="37" cy="36" rx="4.2" ry="2.8" fill="#f1ece3"/>
-      <g stroke="#1f1a16" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M27 21 L29.5 15 L33 19 L36.5 15 L39 21"/>
-        <path d="M11 29 L17 30 M12 33 L17 32.5 M55 29 L49 30 M54 33 L49 32.5"/>
-      </g>
-      <g class="blink late">
-        <g stroke="#2b2433" stroke-width="1.1">
-          <ellipse cx="25" cy="28" rx="4.8" ry="5.2" fill="url(#eyeTabby)"/>
-          <ellipse cx="41" cy="28" rx="4.8" ry="5.2" fill="url(#eyeTabby)"/>
-        </g>
-        <ellipse cx="25" cy="28.4" rx="1.7" ry="4" fill="#141018"/><ellipse cx="41" cy="28.4" rx="1.7" ry="4" fill="#141018"/>
-        <circle cx="23.4" cy="25.8" r="1.6" fill="#fff"/><circle cx="39.4" cy="25.8" r="1.6" fill="#fff"/>
-      </g>
-      <path d="M31 33 H35 C35 34.3 34 35.2 33 35.2 C32 35.2 31 34.3 31 33 Z" fill="#cf8d84" stroke="#2b2433" stroke-width=".7"/>
-      <g stroke="#fff" stroke-width=".8" fill="none"><path d="M24 36 L8 34 M24 38 L9 41 M42 36 L58 34 M42 38 L57 41"/></g>
-      <g stroke="#2b2433" stroke-width="1.5">
-        <ellipse cx="17" cy="45" rx="8.5" ry="5" fill="#a7937a"/>
-        <ellipse cx="49" cy="45" rx="8.5" ry="5" fill="#a7937a"/>
-      </g>
-      <path d="M14.5 43.5 V47 M19.5 43.5 V47 M46.5 43.5 V47 M51.5 43.5 V47" stroke="#2b2433" stroke-width=".8"/>
-    </symbol>
   </defs>
 </svg>
 
-<div class="shafts" aria-hidden="true">
-  <div class="shaft" style="left:12%;--r:14deg"></div>
-  <div class="shaft" style="left:38%;--r:6deg;animation-delay:-4s;width:160px"></div>
-  <div class="shaft" style="left:62%;--r:-4deg;animation-delay:-8s"></div>
-  <div class="shaft" style="left:84%;--r:-12deg;animation-delay:-2s;width:90px"></div>
-</div>
-<div id="motes" aria-hidden="true"></div>
+<div id="screen">
+  <div class="field" id="field"></div>
 
-<div class="screen">
-  <div class="title">
-    <h1>Moonlit Pages</h1>
-    <div class="sub">Main Menu</div>
+  <div class="frame" aria-hidden="true">
+    <svg viewBox="0 0 1280 720">
+      <g class="glow" fill="none" stroke="#2f7bff" stroke-linecap="round" stroke-linejoin="round">
+        <!-- top rail from the tab to the right edge -->
+        <path d="M300 38 H1250" stroke-width="3"/>
+        <path d="M300 46 H1244" stroke-width="1.2" opacity=".7"/>
+        <!-- big frame around the field -->
+        <path d="M152 92 Q152 62 182 62 H1240 Q1252 62 1252 74 V520 Q1252 556 1216 556 H290" stroke-width="2.4"/>
+        <!-- left pillar -->
+        <path d="M152 92 V556" stroke-width="7"/>
+        <path d="M140 80 V570" stroke-width="1.5" opacity=".6"/>
+        <!-- bottom divider that sweeps into the counters box -->
+        <path d="M0 566 H250 Q270 566 280 580 L300 600" stroke-width="5"/>
+        <path d="M290 556 Q272 556 262 566" stroke-width="2.4"/>
+        <path d="M30 714 H240" stroke-width="2" opacity=".6"/>
+      </g>
+      <!-- light bar on the left pillar -->
+      <rect x="148" y="100" width="8" height="440" rx="4" fill="url(#pillarGlow)" opacity=".9"/>
+      <defs>
+        <linearGradient id="pillarGlow" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#bfe0ff"/><stop offset=".5" stop-color="#5fa0ff"/><stop offset="1" stop-color="#2f7bff" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+    </svg>
   </div>
 
-  <ul class="menu" id="menu" role="menu" aria-label="Pages">
-    <li class="status">Loading&hellip;</li>
+  <div class="tab">MENU</div>
+  <div class="location">sgendelsman.github.io</div>
+
+  <ul class="commands" id="commands" role="menu" aria-label="Pages">
+    <li><span class="cmd"><span class="label">Loading&hellip;</span></span></li>
   </ul>
 
-  <div class="info" id="info" aria-live="polite">
-    <svg class="peek" id="peek" aria-hidden="true"><use href="#peek-black"/></svg>
-    <h2 id="info-title">&nbsp;</h2>
-    <p id="info-text">&nbsp;</p>
-    <div class="foot">
-      <span id="info-date"></span>
-      <span><span class="key">&uarr;</span><span class="key">&darr;</span> Select &nbsp; <span class="key">Enter</span> Open</span>
-    </div>
-  </div>
-
-  <div class="stage" aria-hidden="false">
+  <div class="party" aria-label="Kyo, a black cat, and Goose, a tabby, sitting together">
+    <div class="shadow"></div>
     <svg class="cat-scene" viewBox="0 0 200 128" role="img" aria-label="A black cat and a tabby cat sitting together, their tails making a heart">
       <!-- tails meet in a heart behind the cats -->
       <path d="M100 120 C76 102 74 70 89 68 C96 67 100 73 100 80" fill="none" stroke="#0b0a10" stroke-width="9.5" stroke-linecap="round"/>
@@ -405,12 +343,30 @@
       <path class="float-heart" d="M100 58 c-3-4-9-1-6 3 l6 6 6-6 c3-4-3-7-6-3z" fill="#7fc8ff" stroke="#1f2f6b" stroke-width="1"/>
       <path class="float-heart h2" d="M108 62 c-2-3-6-1-4 2 l4 4 4-4 c2-3-2-5-4-2z" fill="#ffe9a8" stroke="#1f2f6b" stroke-width="1"/>
     </svg>
-    <div class="platform-wrap" aria-hidden="true">
-      <div class="glow-under"></div>
-      <div class="platform"><svg id="glass" viewBox="-100 -100 200 200"></svg></div>
-    </div>
-    <div class="caption">Watched over by two cats</div>
   </div>
+
+  <div class="cards" id="cards"></div>
+
+  <div class="counters">
+    <div class="lab o">PAGES</div>
+    <div class="num y" id="count">0</div>
+    <div class="lab b">TIME</div>
+    <div class="num c" id="clock">00:00</div>
+  </div>
+
+  <div class="desc" id="desc">&nbsp;</div>
+  <div class="hint"><b>&uarr;</b><b>&darr;</b> Select &nbsp; <b>Enter</b> Open</div>
+
+  <svg class="emblem" viewBox="0 0 200 200" aria-hidden="true">
+    <g fill="none" stroke="#2f7bff" stroke-width="5" class="glow">
+      <circle cx="100" cy="100" r="92"/>
+      <ellipse cx="100" cy="122" rx="38" ry="30"/>
+      <ellipse cx="58" cy="78" rx="15" ry="19" transform="rotate(-20 58 78)"/>
+      <ellipse cx="86" cy="58" rx="15" ry="20" transform="rotate(-6 86 58)"/>
+      <ellipse cx="116" cy="58" rx="15" ry="20" transform="rotate(6 116 58)"/>
+      <ellipse cx="143" cy="78" rx="15" ry="19" transform="rotate(20 143 78)"/>
+    </g>
+  </svg>
 </div>
 
 <script>
@@ -421,21 +377,22 @@
 
   // Optional nicer text per repo. Anything not here uses the repo's GitHub description.
   const OVERRIDES = {
-    'history-timeline': { title: 'History Timeline', icon: 'globe', blurb: 'An interactive world history timeline and map for studying.' },
-    'case-cover-maker': { title: 'Case Cover Maker', icon: 'disc', blurb: 'Design printable cover art for Blu-ray, 4K and DVD cases.' },
-    'japanese-study-guide': { title: 'Japanese Study Guide', icon: 'book', blurb: 'A study guide for learning Japanese.' },
+    'history-timeline': { title: 'History Timeline', blurb: 'Study world history on an interactive timeline and map.' },
+    'case-cover-maker': { title: 'Case Cover Maker', blurb: 'Design printable cover art for Blu-ray, 4K and DVD cases.' },
+    'japanese-study-guide': { title: 'Japanese Study Guide', blurb: 'Review and practice Japanese.' },
   };
 
   // Shown if GitHub's API can't be reached (offline or rate limited).
   const FALLBACK = ['history-timeline', 'case-cover-maker', 'japanese-study-guide'];
 
-  const ICONS = {
-    star: '<path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 21.2l1.6-7L2 9.5l7.1-.6z"/>',
-    globe: '<path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.9 6h-3a15 15 0 0 0-1.3-4 8 8 0 0 1 4.3 4zM12 4c.8 1.1 1.5 2.5 1.9 4h-3.8c.4-1.5 1.1-2.9 1.9-4zM4.3 14a8 8 0 0 1 0-4h3.3a16 16 0 0 0 0 4zm.8 2h3a15 15 0 0 0 1.3 4 8 8 0 0 1-4.3-4zm3-8h-3a8 8 0 0 1 4.3-4 15 15 0 0 0-1.3 4zM12 20c-.8-1.1-1.5-2.5-1.9-4h3.8c-.4 1.5-1.1 2.9-1.9 4zm2.3-6H9.7a14 14 0 0 1 0-4h4.6a14 14 0 0 1 0 4zm.3 5.6a15 15 0 0 0 1.3-3.6h3a8 8 0 0 1-4.3 3.6zm1.8-5.6a16 16 0 0 0 0-4h3.3a8 8 0 0 1 0 4z"/>',
-    disc: '<path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 13.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7zm0-5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z"/>',
-    book: '<path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v16H6.5a.5.5 0 0 0 0 1H20v3H6.5A2.5 2.5 0 0 1 4 19.5z"/>',
-    heart: '<path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.2 3 4.5 6.6 4.5c2.1 0 3.6 1.2 5.4 3.2 1.8-2 3.3-3.2 5.4-3.2 3.6 0 5.7 3.7 4.2 7.2C19.5 16.4 12 21 12 21z"/>',
-  };
+  // The party. Change the names here.
+  const CATS = [
+    { name: 'Kyo', lv: 99, hp: [9, 9], mp: [100, 100] },
+    { name: 'Goose', lv: 99, hp: [9, 9], mp: [100, 100] },
+  ];
+
+  // A site counts as NEW! if it was updated within this many days.
+  const NEW_DAYS = 14;
 
   let sites = [];
   let current = 0;
@@ -445,25 +402,47 @@
     return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   }
   function siteUrl(s) { return `https://${USER}.github.io/${encodeURIComponent(s.name)}/`; }
+  const pad = (n, w) => String(n).padStart(w, ' ').replace(/ /g, '&nbsp;');
+
+  function fit() {
+    const s = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+    document.getElementById('screen').style.transform = `translate(-50%, -50%) scale(${s})`;
+  }
+  window.addEventListener('resize', fit);
+  fit();
+
+  function renderCards() {
+    document.getElementById('cards').innerHTML = CATS.map(c => `
+      <div class="card">
+        <div class="name">${escapeHtml(c.name)}</div>
+        <div class="stats">
+          <div class="row lv"><span class="k">LV</span><span class="v">${pad(c.lv, 3)}</span></div>
+          <div class="row hp" style="--fill:${(c.hp[0] / c.hp[1] * 100).toFixed(0)}%"><span class="k">HP</span><span class="v">${pad(c.hp[0], 3)}/${c.hp[1]}</span></div>
+          <div class="row mp" style="--fill:${(c.mp[0] / c.mp[1] * 100).toFixed(0)}%"><span class="k">MP</span><span class="v">${pad(c.mp[0], 3)}/${c.mp[1]}</span></div>
+        </div>
+      </div>`).join('');
+  }
 
   function render() {
-    const menu = document.getElementById('menu');
-    if (!sites.length) { menu.innerHTML = '<li class="status">No pages yet.</li>'; return; }
-    menu.innerHTML = sites.map((s, i) => {
+    const list = document.getElementById('commands');
+    document.getElementById('count').textContent = sites.length;
+    if (!sites.length) { list.innerHTML = '<li><span class="cmd"><span class="label">No pages yet</span></span></li>'; return; }
+    const now = Date.now();
+    list.innerHTML = sites.map((s, i) => {
       const o = OVERRIDES[s.name] || {};
-      const icon = ICONS[o.icon] || ICONS[i % 2 ? 'heart' : 'star'];
-      return `<li role="none"><a class="cmd" role="menuitem" data-i="${i}" href="${siteUrl(s)}" style="--i:${(i * 0.08).toFixed(2)}s">
-        <svg class="pointer" aria-hidden="true"><use href="#pointer"/></svg>
-        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${icon}</svg>
-        <span>${escapeHtml(o.title || prettify(s.name))}</span>
+      const isNew = s.pushed_at && (now - new Date(s.pushed_at)) < NEW_DAYS * 864e5;
+      return `<li role="none"><a class="cmd" role="menuitem" data-i="${i}" href="${siteUrl(s)}">
+        <svg class="paw" aria-hidden="true"><use href="#paw"/></svg>
+        <span class="label">${escapeHtml(o.title || prettify(s.name))}</span>
+        ${isNew ? '<span class="new">NEW!</span>' : ''}
       </a></li>`;
     }).join('');
-    menu.querySelectorAll('.cmd').forEach(el => {
+    list.querySelectorAll('.cmd').forEach(el => {
       const i = Number(el.dataset.i);
       el.addEventListener('mouseenter', () => select(i));
-      el.addEventListener('focus', () => select(i, false));
+      el.addEventListener('focus', () => select(i));
     });
-    select(0, false);
+    select(0);
   }
 
   function select(i, focus) {
@@ -473,14 +452,11 @@
     if (focus) cmds[current].focus({ preventScroll: true });
     const s = sites[current];
     const o = OVERRIDES[s.name] || {};
-    document.getElementById('info-title').textContent = o.title || prettify(s.name);
-    document.getElementById('info-text').textContent = o.blurb || s.description || 'A little page of its own.';
-    document.getElementById('info-date').textContent = s.pushed_at
+    const when = s.pushed_at
       ? 'Last updated ' + new Date(s.pushed_at).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })
       : '';
-    const peek = document.getElementById('peek');
-    peek.querySelector('use').setAttribute('href', current % 2 ? '#peek-tabby' : '#peek-black');
-    peek.animate([{ transform: 'translateY(14px)' }, { transform: 'translateY(0)' }], { duration: 300, easing: 'cubic-bezier(.3,1.6,.5,1)' });
+    document.getElementById('desc').innerHTML =
+      escapeHtml(o.blurb || s.description || 'A little page of its own.') + (when ? `<span class="when">${when}</span>` : '');
   }
 
   document.addEventListener('keydown', e => {
@@ -491,6 +467,24 @@
       location.href = siteUrl(sites[current]);
     }
   });
+
+  function tick() {
+    const d = new Date();
+    document.getElementById('clock').textContent =
+      String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+  }
+  tick(); setInterval(tick, 10000);
+
+  (function makeBokeh() {
+    const f = document.getElementById('field');
+    const colors = ['#7fb2ff', '#ffd27a', '#a9c8ff', '#ffffff'];
+    let html = '';
+    for (let i = 0; i < 18; i++) {
+      const size = 6 + Math.random() * 26;
+      html += `<span class="bokeh" style="left:${(Math.random() * 100).toFixed(1)}%;top:${(Math.random() * 90).toFixed(1)}%;width:${size.toFixed(0)}px;height:${size.toFixed(0)}px;background:radial-gradient(circle, ${colors[i % 4]} 0%, transparent 70%);--d:${(6 + Math.random() * 8).toFixed(1)}s;--dx:${(Math.random() * 40 - 20).toFixed(0)}px;--dy:${(Math.random() * 30 - 15).toFixed(0)}px"></span>`;
+    }
+    f.innerHTML = html;
+  })();
 
   async function load() {
     try {
@@ -507,53 +501,7 @@
     render();
   }
 
-  // stained-glass platform: an original design of rings, panes and little hearts
-  (function drawGlass() {
-    const g = document.getElementById('glass');
-    const pt = (r, a) => [(r * Math.cos(a)).toFixed(2), (r * Math.sin(a)).toFixed(2)];
-    const wedge = (r1, r2, a1, a2) => {
-      const [x1, y1] = pt(r2, a1), [x2, y2] = pt(r2, a2), [x3, y3] = pt(r1, a2), [x4, y4] = pt(r1, a1);
-      return `M${x1} ${y1} A${r2} ${r2} 0 0 1 ${x2} ${y2} L${x3} ${y3} A${r1} ${r1} 0 0 0 ${x4} ${y4} Z`;
-    };
-    const lead = 'stroke="#0a0f24" stroke-width="1.8" stroke-linejoin="round"';
-    let out = `<circle r="98" fill="#0a0f24"/>`;
-    const outer = ['#2f6fe0', '#7fc8ff', '#1d4fb8', '#a9d8ff'];
-    for (let k = 0; k < 32; k++) {
-      const a1 = k / 32 * 2 * Math.PI, a2 = (k + 1) / 32 * 2 * Math.PI;
-      out += `<path d="${wedge(82, 96, a1, a2)}" fill="${outer[k % 4]}" ${lead}/>`;
-    }
-    const mid = ['#5b3fb8', '#8f6ae0', '#ffe9a8', '#8f6ae0'];
-    for (let k = 0; k < 16; k++) {
-      const a1 = k / 16 * 2 * Math.PI, a2 = (k + 1) / 16 * 2 * Math.PI;
-      out += `<path d="${wedge(56, 82, a1, a2)}" fill="${mid[k % 4]}" ${lead}/>`;
-    }
-    out += `<circle r="56" fill="url(#centerGlass)" ${lead}/>`;
-    for (let k = 0; k < 8; k++) {
-      const a = k / 8 * 2 * Math.PI + Math.PI / 16;
-      const [x, y] = pt(69, a);
-      out += `<circle cx="${x}" cy="${y}" r="8.5" fill="#e8f4ff" ${lead}/>`;
-      out += `<path transform="translate(${x} ${y}) rotate(${(a * 180 / Math.PI + 90).toFixed(1)}) scale(.55)" d="M0 7 C-9 1 -10 -5 -6 -8 C-3 -10 0 -8 0 -5 C0 -8 3 -10 6 -8 C10 -5 9 1 0 7 Z" fill="${k % 2 ? '#2f6fe0' : '#e8c25a'}"/>`;
-    }
-    for (let k = 0; k < 12; k++) {
-      const a = k / 12 * 2 * Math.PI;
-      const [x1, y1] = pt(18, a), [x2, y2] = pt(56, a);
-      out += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#0a0f24" stroke-width="1.2" opacity=".5"/>`;
-    }
-    out += `<circle r="18" fill="#ffe9a8" ${lead}/>`;
-    out += `<path d="M0 10 C-13 1 -14 -7 -8.5 -11 C-4 -13.5 0 -10.5 0 -6.5 C0 -10.5 4 -13.5 8.5 -11 C14 -7 13 1 0 10 Z" fill="#7fc8ff" ${lead}/>`;
-    g.innerHTML = out;
-  })();
-
-  // rising motes
-  (function makeMotes() {
-    const box = document.getElementById('motes');
-    let html = '';
-    for (let i = 0; i < 34; i++) {
-      html += `<span class="mote" style="left:${(Math.random() * 100).toFixed(1)}%;--s:${(3 + Math.random() * 6).toFixed(1)}px;--d:${(12 + Math.random() * 14).toFixed(1)}s;--delay:${(-Math.random() * 20).toFixed(1)}s;--dx:${(Math.random() * 80 - 40).toFixed(0)}px"></span>`;
-    }
-    box.innerHTML = html;
-  })();
-
+  renderCards();
   load();
 </script>
 </body>
