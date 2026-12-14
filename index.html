@@ -34,26 +34,13 @@
   }
 
   /* the field: what the party stands in */
-  .field {
-    position: absolute; left: 112px; top: 108px; right: 0; height: 469px; overflow: hidden;
-    background:
-      radial-gradient(ellipse 60% 40% at 62% 88%, rgba(170,205,255,.40), transparent 70%),
-      radial-gradient(circle at 84% 34%, rgba(255,190,110,.22), transparent 18%),
-      linear-gradient(180deg, #2a4a8e 0%, #1f3a7c 45%, #3a5ea8 78%, #5a7fc4 100%);
+  .field { position: absolute; left: 112px; top: 108px; right: 0; height: 469px; overflow: hidden; background: #3b5591; }
+  .field .scene { position: absolute; inset: 0; width: 100%; height: 100%; filter: blur(1.6px) saturate(.9); }
+  .field::after { /* the menu's blue tint over the world */
+    content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(30,60,160,.38), rgba(20,50,150,.22));
   }
-  .field::before { /* blurred distant shapes */
-    content: ''; position: absolute; inset: -40px; filter: blur(16px); opacity: .7;
-    background:
-      radial-gradient(ellipse 130px 240px at 12% 58%, #18306c, transparent 70%),
-      radial-gradient(ellipse 260px 120px at 30% 18%, #1a3272, transparent 70%),
-      radial-gradient(ellipse 140px 220px at 92% 50%, #18306c, transparent 70%),
-      radial-gradient(ellipse 400px 90px at 55% 100%, #7d9fd8, transparent 70%);
-  }
-  .field::after { /* blue screen tint */
-    content: ''; position: absolute; inset: 0; background: rgba(20,50,140,.28);
-  }
-  .bokeh { position: absolute; border-radius: 50%; filter: blur(1.5px); animation: drift var(--d) ease-in-out infinite alternate; z-index: 1; }
-  @keyframes drift { from { transform: translate(0,0); opacity: .35; } to { transform: translate(var(--dx), var(--dy)); opacity: .85; } }
+  .flake { position: absolute; top: -10px; width: var(--s); height: var(--s); border-radius: 50%; background: #f2f6ff; opacity: .75; filter: blur(.6px); z-index: 1; animation: fall var(--d) linear infinite; animation-delay: var(--delay); }
+  @keyframes fall { to { transform: translate(var(--dx), 490px); } }
 
   /* dark bands: top, left strip, bottom */
   .band-top { position: absolute; left: 0; top: 0; width: 1280px; height: 108px; z-index: 3;
@@ -102,15 +89,15 @@
   .cmd .label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-shadow: 0 1px 1px #000; }
   .ready .cmd { animation: slideIn .3s cubic-bezier(.2,.8,.3,1) forwards; animation-delay: var(--i); }
   @keyframes slideIn { to { opacity: 1; transform: none; } }
-  /* selected: the glowing blue-violet outline you asked for (Kingdom Hearts 1 style) */
+  /* selected: bright red-orange outline with a warm glow */
   .cmd.active {
-    color: #fff; border-color: #8f8dff;
-    background: linear-gradient(180deg, #6a6a86 0%, #3c3c58 42%, #1c1c30 58%, #101020 100%);
-    box-shadow: 0 0 6px rgba(130,128,255,.95), 0 0 16px rgba(90,110,255,.6);
+    color: #fff; border-color: #ff5a2a;
+    background: linear-gradient(180deg, #7a6a6a 0%, #4a3a3a 42%, #241818 58%, #140d0d 100%);
+    box-shadow: 0 0 5px rgba(255,90,42,.95), 0 0 14px rgba(255,70,30,.55);
   }
-  .ready .cmd.active { animation: slideIn .3s cubic-bezier(.2,.8,.3,1) forwards, outlinePulse 1.2s ease-in-out .4s infinite alternate; animation-delay: var(--i), .4s; }
-  @keyframes outlinePulse { from { border-color: #6a68f0; } to { border-color: #c2c1ff; } }
-  .cmd.pressed { background: linear-gradient(180deg, #8a8aff, #3a3aa0); }
+  .ready .cmd.active { animation: slideIn .3s cubic-bezier(.2,.8,.3,1) forwards, outlinePulse 1s ease-in-out .4s infinite alternate; animation-delay: var(--i), .4s; }
+  @keyframes outlinePulse { from { border-color: #ff3a1a; box-shadow: 0 0 4px rgba(255,90,42,.8), 0 0 10px rgba(255,70,30,.4); } to { border-color: #ff8a4a; box-shadow: 0 0 7px rgba(255,110,60,1), 0 0 18px rgba(255,80,40,.65); } }
+  .cmd.pressed { background: linear-gradient(180deg, #ff9a6a, #a03a1a); }
   .new {
     flex: none; margin-left: 8px; font-family: 'Exo 2', sans-serif; font-style: italic; font-weight: 900; font-size: 17px;
     background: linear-gradient(180deg, #fff27a, #ffb21e 60%, #ff7a10); -webkit-background-clip: text; background-clip: text; color: transparent;
@@ -119,7 +106,7 @@
 
   /* party standing in the field, above their cards */
   .party { position: absolute; left: 500px; top: 150px; width: 540px; height: 350px; z-index: 5; display: flex; justify-content: center; align-items: flex-end; }
-  .party .shadow { position: absolute; left: 30px; right: 30px; bottom: 6px; height: 26px; border-radius: 50%; background: radial-gradient(ellipse, rgba(0,10,40,.5), transparent 70%); }
+  .party .shadow { position: absolute; left: 40px; right: 40px; bottom: 8px; height: 30px; border-radius: 50%; background: radial-gradient(ellipse, rgba(20,40,100,.55), transparent 70%); }
   .cat-scene { position: relative; width: 540px; overflow: visible; }
   .blink { transform-box: fill-box; transform-origin: center; animation: blink 5s infinite; }
   .blink.late { animation-delay: 1.7s; }
@@ -384,7 +371,37 @@
 </svg>
 
 <div id="screen">
-  <div class="field" id="field"></div>
+  <div class="field" id="field">
+    <svg class="scene" viewBox="0 0 1168 469" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c4482"/><stop offset=".6" stop-color="#4f6cad"/><stop offset="1" stop-color="#7d97cf"/></linearGradient>
+        <linearGradient id="snow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9e4f7"/><stop offset="1" stop-color="#a9bde4"/></linearGradient>
+        <radialGradient id="lamp"><stop offset="0" stop-color="#fff2c0"/><stop offset=".25" stop-color="#ffb84a" stop-opacity=".9"/><stop offset="1" stop-color="#ff8a20" stop-opacity="0"/></radialGradient>
+        <symbol id="pine" viewBox="0 0 100 200">
+          <path d="M50 0 L78 60 L64 60 L90 115 L72 115 L100 180 L0 180 L28 115 L10 115 L36 60 L22 60 Z" fill="currentColor"/>
+          <path d="M50 0 L62 26 L50 22 L40 28 Z M36 60 L50 54 L64 60 L56 64 L50 60 L44 64 Z M28 115 L50 108 L72 115 L62 120 L50 114 L38 120 Z" fill="#e8eefc" opacity=".85"/>
+          <rect x="44" y="180" width="12" height="20" fill="#1a2547"/>
+        </symbol>
+      </defs>
+      <rect width="1168" height="469" fill="url(#sky)"/>
+      <path d="M0 250 C150 210 280 230 420 200 C560 175 700 215 860 190 C980 172 1080 196 1168 185 V469 H0 Z" fill="#6680bd" opacity=".75"/>
+      <g color="#3a5290" opacity=".8">
+        <use href="#pine" x="300" y="140" width="50" height="100"/><use href="#pine" x="350" y="160" width="40" height="80"/>
+        <use href="#pine" x="640" y="150" width="46" height="92"/><use href="#pine" x="690" y="170" width="36" height="72"/>
+      </g>
+      <path d="M0 340 C200 305 380 330 560 312 C760 292 940 318 1168 300 V469 H0 Z" fill="url(#snow)"/>
+      <circle cx="905" cy="215" r="110" fill="url(#lamp)" opacity=".85"/>
+      <rect x="900" y="215" width="8" height="120" fill="#20304f"/>
+      <rect x="891" y="200" width="26" height="22" rx="4" fill="#ffd27a"/>
+      <g color="#18264d">
+        <use href="#pine" x="-30" y="40" width="180" height="360"/>
+        <use href="#pine" x="110" y="120" width="120" height="240"/>
+        <use href="#pine" x="990" y="60" width="170" height="340"/>
+        <use href="#pine" x="1080" y="140" width="110" height="220"/>
+      </g>
+      <path d="M0 420 C260 400 520 415 780 405 C940 398 1060 410 1168 404 V469 H0 Z" fill="#eaf0fb" opacity=".9"/>
+    </svg>
+  </div>
   <div class="band-top"></div>
   <div class="band-left"></div>
   <div class="band-bottom"></div>
@@ -599,15 +616,13 @@
   }
   tick(); setInterval(tick, 10000);
 
-  (function makeBokeh() {
+  (function makeSnow() {
     const f = document.getElementById('field');
-    const colors = ['#cfe2ff', '#ffd27a', '#a9c8ff', '#ffffff'];
     let html = '';
-    for (let i = 0; i < 16; i++) {
-      const size = 6 + Math.random() * 22;
-      html += `<span class="bokeh" style="left:${(Math.random() * 100).toFixed(1)}%;top:${(Math.random() * 90).toFixed(1)}%;width:${size.toFixed(0)}px;height:${size.toFixed(0)}px;background:radial-gradient(circle, ${colors[i % 4]} 0%, transparent 70%);--d:${(6 + Math.random() * 8).toFixed(1)}s;--dx:${(Math.random() * 40 - 20).toFixed(0)}px;--dy:${(Math.random() * 30 - 15).toFixed(0)}px"></span>`;
+    for (let i = 0; i < 40; i++) {
+      html += `<span class="flake" style="left:${(Math.random() * 100).toFixed(1)}%;--s:${(2 + Math.random() * 4).toFixed(1)}px;--d:${(7 + Math.random() * 8).toFixed(1)}s;--delay:${(-Math.random() * 15).toFixed(1)}s;--dx:${(Math.random() * 60 - 30).toFixed(0)}px"></span>`;
     }
-    f.innerHTML = html;
+    f.insertAdjacentHTML('beforeend', html);
   })();
 
   async function load() {
