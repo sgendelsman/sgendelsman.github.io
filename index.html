@@ -7,178 +7,177 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='14' width='56' height='36' rx='18' fill='%23061a5c' stroke='%232f7bff' stroke-width='4'/%3E%3Ctext x='32' y='39' font-family='Arial' font-weight='900' font-style='italic' font-size='18' fill='white' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,500;0,600;0,700;1,700;1,800;1,900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@1,800;1,900&family=M+PLUS+Rounded+1c:wght@500;700&display=swap" rel="stylesheet">
 <style>
+  /* Every position below is measured from the reference screenshot (739x415) and scaled by 1.732 to this 1280x720 screen. */
   :root {
     --neon: #2f7bff;
-    --neon-soft: #6aa6ff;
-    --navy: #04103a;
-    --void: #020718;
+    --neon-hi: #8cc4ff;
     --orange: #ff9a2e;
-    --yellow: #ffe14d;
-    --cyan: #5fd6ff;
-    --green: #39e85f;
-    --text-blue: #8fb8ff;
-    --sel: #ff4a2a;
+    --desc: #8ec0ff;
+    --lv: #f0ec50;
+    --hp: #3ef04a;
+    --mp: #4fb4ff;
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
-  body { font-family: 'Exo 2', system-ui, sans-serif; color: #fff; }
+  body { font-family: 'M PLUS Rounded 1c', system-ui, sans-serif; color: #fff; }
 
-  /* the screen is drawn at 1280x720 and scaled to fit the window */
   #screen {
     position: absolute; left: 50%; top: 50%; width: 1280px; height: 720px;
     transform-origin: center center; overflow: hidden;
-    background:
-      radial-gradient(ellipse at 62% 38%, rgba(40,90,200,.45), transparent 55%),
-      radial-gradient(ellipse at 10% 100%, rgba(20,60,180,.5), transparent 45%),
-      linear-gradient(180deg, #071a5a 0%, #040f3c 45%, #020718 100%);
+    background: #0a1a52;
   }
-  /* CRT-ish scanlines */
-  #screen::after {
-    content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 50;
-    background: repeating-linear-gradient(180deg, rgba(255,255,255,.035) 0 1px, transparent 1px 3px);
-    mix-blend-mode: screen;
+  #screen::after { /* scanlines over everything */
+    content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 60;
+    background: repeating-linear-gradient(180deg, rgba(255,255,255,.04) 0 1px, rgba(0,0,30,.10) 1px 3px);
   }
 
-  /* field behind the party: soft night with drifting lights */
+  /* the field: what the party stands in */
   .field {
-    position: absolute; left: 156px; top: 66px; width: 1090px; height: 488px; border-radius: 26px; overflow: hidden;
+    position: absolute; left: 112px; top: 108px; right: 0; height: 469px; overflow: hidden;
     background:
-      radial-gradient(ellipse at 58% 88%, rgba(140,190,255,.35), transparent 40%),
-      radial-gradient(circle at 80% 30%, rgba(255,200,120,.18), transparent 25%),
-      linear-gradient(180deg, #13245e 0%, #0b1a4a 60%, #0a1640 100%);
-    opacity: .92;
+      radial-gradient(ellipse 60% 40% at 62% 88%, rgba(170,205,255,.40), transparent 70%),
+      radial-gradient(circle at 84% 34%, rgba(255,190,110,.22), transparent 18%),
+      linear-gradient(180deg, #2a4a8e 0%, #1f3a7c 45%, #3a5ea8 78%, #5a7fc4 100%);
   }
-  .field::before { /* blurred far-away shapes */
-    content: ''; position: absolute; inset: -40px; filter: blur(18px); opacity: .55;
+  .field::before { /* blurred distant shapes */
+    content: ''; position: absolute; inset: -40px; filter: blur(16px); opacity: .7;
     background:
-      radial-gradient(ellipse 160px 260px at 18% 60%, #22357a, transparent 70%),
-      radial-gradient(ellipse 220px 140px at 88% 78%, #1d2f70, transparent 70%),
-      radial-gradient(ellipse 120px 200px at 70% 20%, #2a3f8a, transparent 70%);
+      radial-gradient(ellipse 130px 240px at 12% 58%, #18306c, transparent 70%),
+      radial-gradient(ellipse 260px 120px at 30% 18%, #1a3272, transparent 70%),
+      radial-gradient(ellipse 140px 220px at 92% 50%, #18306c, transparent 70%),
+      radial-gradient(ellipse 400px 90px at 55% 100%, #7d9fd8, transparent 70%);
   }
-  .bokeh { position: absolute; border-radius: 50%; filter: blur(2px); animation: drift var(--d) ease-in-out infinite alternate; }
-  @keyframes drift { from { transform: translate(0,0); opacity: .35; } to { transform: translate(var(--dx), var(--dy)); opacity: .9; } }
+  .field::after { /* blue screen tint */
+    content: ''; position: absolute; inset: 0; background: rgba(20,50,140,.28);
+  }
+  .bokeh { position: absolute; border-radius: 50%; filter: blur(1.5px); animation: drift var(--d) ease-in-out infinite alternate; z-index: 1; }
+  @keyframes drift { from { transform: translate(0,0); opacity: .35; } to { transform: translate(var(--dx), var(--dy)); opacity: .85; } }
 
-  /* neon frame lines */
-  .frame { position: absolute; inset: 0; pointer-events: none; z-index: 5; }
-  .frame svg { width: 100%; height: 100%; }
-  .glow { filter: drop-shadow(0 0 6px rgba(47,123,255,.9)) drop-shadow(0 0 14px rgba(47,123,255,.6)); }
+  /* dark bands: top, left strip, bottom */
+  .band-top { position: absolute; left: 0; top: 0; width: 1280px; height: 108px; z-index: 3;
+    background: linear-gradient(180deg, rgba(3,10,46,.97), rgba(6,22,82,.92)); }
+  .band-left { position: absolute; left: 0; top: 108px; width: 112px; height: 469px; z-index: 3;
+    background:
+      linear-gradient(90deg, transparent 0 18px, rgba(70,130,255,.35) 18px 26px, transparent 26px 48px, rgba(70,130,255,.25) 48px 52px, transparent 52px),
+      linear-gradient(180deg, #050f3e, #071a5c 50%, #050f3e); }
+  .band-bottom { position: absolute; left: 0; top: 577px; width: 1280px; height: 143px; z-index: 3;
+    background: linear-gradient(180deg, #06123f, #030a2c); }
+
+  .lines { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
+  .lines svg { width: 100%; height: 100%; display: block; }
+  .glow { filter: drop-shadow(0 0 4px rgba(60,140,255,.95)) drop-shadow(0 0 10px rgba(47,123,255,.6)); }
 
   /* MENU tab */
   .tab {
-    position: absolute; left: 70px; top: 14px; width: 232px; height: 46px; z-index: 6;
-    border-radius: 23px; border: 3px solid var(--neon);
-    background: linear-gradient(180deg, #0b2a8a, #061654);
-    box-shadow: 0 0 12px rgba(47,123,255,.9), inset 0 0 10px rgba(47,123,255,.6);
+    position: absolute; left: 130px; top: 16px; width: 268px; height: 38px; z-index: 6;
+    border-radius: 19px; border: 3px solid var(--neon);
+    background: linear-gradient(180deg, #0a2a90 0%, #04145a 100%);
+    box-shadow: 0 0 10px rgba(47,123,255,.95), inset 0 0 8px rgba(47,123,255,.7);
     display: flex; align-items: center; justify-content: center;
-    font-weight: 900; font-style: italic; font-size: 30px; letter-spacing: .14em; color: #fff;
-    text-shadow: 0 0 8px rgba(120,180,255,.9);
+    font-family: 'Exo 2', sans-serif; font-weight: 900; font-style: italic; font-size: 29px; letter-spacing: .12em; color: #fff;
+    -webkit-text-stroke: 1.2px #3a7cff; text-shadow: 0 0 6px rgba(120,180,255,.9);
   }
 
   .location {
-    position: absolute; right: 40px; top: 36px; z-index: 6;
-    font-weight: 700; font-size: 22px; color: var(--orange); letter-spacing: .02em;
-    text-shadow: 0 0 6px rgba(255,140,40,.45);
+    position: absolute; right: 36px; top: 66px; z-index: 6;
+    font-weight: 500; font-size: 24px; color: var(--orange); letter-spacing: .01em;
+    text-shadow: 0 0 4px rgba(255,140,40,.35);
   }
 
   /* command list */
-  .commands { position: absolute; left: 222px; top: 128px; width: 310px; margin: 0; padding: 0; list-style: none; z-index: 8; display: flex; flex-direction: column; gap: 4px; }
+  .commands { position: absolute; left: 199px; top: 126px; width: 300px; margin: 0; padding: 0; list-style: none; z-index: 8; display: flex; flex-direction: column; gap: 6px; }
   .cmd {
     position: relative; display: flex; align-items: center; justify-content: space-between;
-    height: 38px; padding: 0 16px 0 20px; text-decoration: none;
-    font-weight: 600; font-size: 22px; color: #c9cad6; letter-spacing: .02em;
-    background: linear-gradient(180deg, rgba(48,48,62,.92) 0%, rgba(22,22,32,.92) 100%);
-    border: 2px solid rgba(255,255,255,.08); border-radius: 999px;
-    box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 2px 4px rgba(0,0,0,.5);
-    outline: none; transition: color .12s, border-color .12s, box-shadow .12s;
-    opacity: 0; transform: translateX(-40px);
+    height: 38px; padding: 0 12px 0 14px; text-decoration: none;
+    font-weight: 500; font-size: 23px; color: #e4e4e8; letter-spacing: .01em;
+    background: linear-gradient(180deg, #67676d 0%, #3a3a40 42%, #1a1a1e 58%, #0f0f12 100%);
+    border: 2px solid #a9a9b0; border-right-color: #6e6e75; border-bottom-color: #55555b;
+    border-radius: 3px 9px 9px 3px;
+    box-shadow: 0 2px 3px rgba(0,0,0,.6);
+    outline: none; opacity: 0; transform: translateX(-40px);
+    transition: border-color .12s, box-shadow .12s, color .12s;
   }
-  .ready .cmd { animation: slideIn .32s cubic-bezier(.2,.8,.3,1) forwards; animation-delay: var(--i); }
+  .cmd .label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-shadow: 0 1px 1px #000; }
+  .ready .cmd { animation: slideIn .3s cubic-bezier(.2,.8,.3,1) forwards; animation-delay: var(--i); }
   @keyframes slideIn { to { opacity: 1; transform: none; } }
-  .cmd .label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-shadow: 0 1px 0 #000; }
+  /* selected: the glowing blue-violet outline you asked for (Kingdom Hearts 1 style) */
   .cmd.active {
-    color: #fff;
-    border-color: #7d7bff;
-    box-shadow: 0 0 6px rgba(125,123,255,.95), 0 0 16px rgba(90,110,255,.6), inset 0 0 8px rgba(125,123,255,.35);
-    animation: outlinePulse 1.2s ease-in-out infinite alternate;
+    color: #fff; border-color: #8f8dff;
+    background: linear-gradient(180deg, #6a6a86 0%, #3c3c58 42%, #1c1c30 58%, #101020 100%);
+    box-shadow: 0 0 6px rgba(130,128,255,.95), 0 0 16px rgba(90,110,255,.6);
   }
-  .ready .cmd.active { animation: slideIn .32s cubic-bezier(.2,.8,.3,1) forwards, outlinePulse 1.2s ease-in-out .4s infinite alternate; animation-delay: var(--i), .4s; }
-  @keyframes outlinePulse { from { border-color: #6a68f0; } to { border-color: #b3b2ff; } }
-  .cmd.pressed { background: linear-gradient(180deg, rgba(110,110,255,.6), rgba(40,40,120,.7)); }
+  .ready .cmd.active { animation: slideIn .3s cubic-bezier(.2,.8,.3,1) forwards, outlinePulse 1.2s ease-in-out .4s infinite alternate; animation-delay: var(--i), .4s; }
+  @keyframes outlinePulse { from { border-color: #6a68f0; } to { border-color: #c2c1ff; } }
+  .cmd.pressed { background: linear-gradient(180deg, #8a8aff, #3a3aa0); }
   .new {
-    flex: none; margin-left: 8px; font-style: italic; font-weight: 900; font-size: 15px; color: var(--yellow);
-    -webkit-text-stroke: 3px #6b3b00; paint-order: stroke fill; letter-spacing: .04em;
+    flex: none; margin-left: 8px; font-family: 'Exo 2', sans-serif; font-style: italic; font-weight: 900; font-size: 17px;
+    background: linear-gradient(180deg, #fff27a, #ffb21e 60%, #ff7a10); -webkit-background-clip: text; background-clip: text; color: transparent;
+    -webkit-text-stroke: .6px #7a3000; filter: drop-shadow(0 0 3px rgba(255,140,30,.7));
   }
 
-  /* party in the field */
-  .party { position: absolute; left: 540px; top: 90px; width: 560px; height: 300px; z-index: 4; display: flex; justify-content: center; align-items: flex-end; }
-  .party .shadow { position: absolute; left: 90px; right: 90px; bottom: 2px; height: 30px; border-radius: 50%; background: radial-gradient(ellipse, rgba(0,0,0,.55), transparent 70%); }
-  .cat-scene { position: relative; width: 450px; overflow: visible; filter: drop-shadow(0 0 12px rgba(120,170,255,.35)); }
+  /* party standing in the field, above their cards */
+  .party { position: absolute; left: 500px; top: 150px; width: 540px; height: 350px; z-index: 5; display: flex; justify-content: center; align-items: flex-end; }
+  .party .shadow { position: absolute; left: 30px; right: 30px; bottom: 6px; height: 26px; border-radius: 50%; background: radial-gradient(ellipse, rgba(0,10,40,.5), transparent 70%); }
+  .cat-scene { position: relative; width: 540px; overflow: visible; }
   .blink { transform-box: fill-box; transform-origin: center; animation: blink 5s infinite; }
   .blink.late { animation-delay: 1.7s; }
   @keyframes blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
 
-  /* party status cards */
-  .cards { position: absolute; left: 520px; top: 416px; z-index: 9; display: flex; gap: 8px; }
-  .card { width: 208px; font-family: 'Share Tech Mono', monospace; }
+  /* party status cards: 177 wide, header 43, stats 82, bottom edge on the divider */
+  .cards { position: absolute; left: 587px; top: 447px; z-index: 9; display: flex; gap: 6px; }
+  .card { width: 177px; }
   .card .name {
-    height: 32px; display: flex; align-items: center; justify-content: center;
-    font-family: 'Exo 2', sans-serif; font-weight: 600; font-size: 20px; color: #fff;
-    background: linear-gradient(180deg, #55555a, #222226 55%, #111114);
-    border: 2px solid #8d8d94; border-bottom: none; border-radius: 6px 6px 0 0;
-    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+    height: 43px; display: flex; align-items: center; justify-content: center;
+    font-weight: 500; font-size: 23px; color: #fff; text-shadow: 0 1px 1px #000;
+    background: linear-gradient(180deg, #6a6a70 0%, #3c3c42 45%, #1c1c20 60%, #111114 100%);
+    border: 2px solid #a9a9b0; border-bottom: none; border-radius: 4px 4px 0 0;
   }
-  .card .stats { background: rgba(0,0,0,.88); border: 2px solid #8d8d94; padding: 4px 10px 6px; font-size: 21px; line-height: 1.12; }
+  .card .stats {
+    height: 84px; background: rgba(0,0,0,.92); border: 2px solid #a9a9b0; border-top-color: #55555b;
+    padding: 3px 9px 0; font-weight: 500; font-size: 22px; line-height: 25px;
+  }
   .row { display: flex; justify-content: space-between; position: relative; }
-  .row .k { color: var(--green); }
-  .row .v { color: var(--green); }
-  .row.lv .k, .row.lv .v { color: #b6f03c; }
-  .row.mp .k, .row.mp .v { color: var(--cyan); }
+  .row.lv .k { color: #f4f4e0; } .row.lv .v { color: var(--lv); }
+  .row.hp { color: var(--hp); } .row.mp { color: var(--mp); }
   .row.hp::after, .row.mp::after {
-    content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; border-radius: 2px;
-    background: linear-gradient(90deg, currentColor var(--fill), rgba(255,255,255,.15) var(--fill));
+    content: ''; position: absolute; left: 0; right: 0; bottom: 1px; height: 3px;
+    background: linear-gradient(90deg, currentColor var(--fill), rgba(255,255,255,.12) var(--fill));
   }
-  .row.hp { color: var(--green); }
-  .row.mp { color: var(--cyan); }
 
   /* bottom-left counters */
-  .counters { position: absolute; left: 0; top: 572px; width: 268px; height: 148px; z-index: 6; padding: 14px 0 0 30px; }
-  .counters .lab { font-weight: 900; font-style: italic; font-size: 22px; letter-spacing: .08em; }
-  .counters .lab.o { color: var(--orange); text-shadow: 0 0 6px rgba(255,140,40,.5); }
-  .counters .lab.b { color: var(--neon-soft); text-shadow: 0 0 6px rgba(80,140,255,.7); margin-top: 4px; }
-  .counters .num { font-weight: 800; font-style: italic; font-size: 34px; text-align: right; width: 190px; line-height: 1; margin-top: -4px; }
-  .counters .num.y { color: var(--yellow); text-shadow: 0 0 6px rgba(255,220,60,.4); }
-  .counters .num.c { color: var(--cyan); text-shadow: 0 0 6px rgba(80,210,255,.5); font-family: 'Exo 2'; }
+  .lab { position: absolute; z-index: 7; font-family: 'Exo 2', sans-serif; font-weight: 900; font-style: italic; font-size: 23px; letter-spacing: .1em; }
+  .lab.o { left: 190px; top: 576px; color: #ff8a20; -webkit-text-stroke: .8px #6a2a00; text-shadow: 0 0 6px rgba(255,120,30,.55); }
+  .lab.b { left: 170px; top: 638px; color: #4f8cff; -webkit-text-stroke: .8px #0a2a8a; text-shadow: 0 0 6px rgba(70,140,255,.75); }
+  .num { position: absolute; z-index: 7; right: 925px; font-family: 'Exo 2', sans-serif; font-weight: 900; font-style: italic; font-size: 38px; line-height: 1; letter-spacing: .04em; }
+  .num.y { top: 600px; background: linear-gradient(180deg, #fff6a0, #ffd23a 50%, #ff9a10); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-stroke: .8px #6a3a00; }
+  .num.c { top: 664px; background: linear-gradient(180deg, #d8f6ff, #5fd0ff 50%, #2a86ff); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-stroke: .8px #062a80; }
 
-  /* description bar */
-  .desc { position: absolute; left: 300px; top: 588px; width: 760px; z-index: 6; font-weight: 600; font-size: 28px; line-height: 1.32; color: var(--text-blue); text-shadow: 0 0 6px rgba(80,140,255,.35); }
-  .desc .when { display: block; margin-top: 6px; font-size: 17px; color: #5f84c8; font-weight: 500; }
-  .hint { position: absolute; right: 200px; bottom: 14px; z-index: 6; font-size: 14px; color: #5f84c8; font-weight: 600; letter-spacing: .04em; }
-  .hint b { display: inline-block; min-width: 22px; padding: 0 5px; margin: 0 2px; text-align: center; border: 1px solid #5f84c8; border-radius: 4px; color: #a9c6ff; }
-
-  /* paw emblem, bottom right */
-  .emblem { position: absolute; right: -30px; bottom: -40px; width: 230px; height: 230px; z-index: 4; opacity: .55; }
-
-  .tab, .location { transform: translateY(-80px); }
-  .counters, .desc, .hint { transform: translateY(160px); }
-  .cards { transform: translateY(40px); opacity: 0; }
-  .frame { opacity: 0; }
-  .ready .tab, .ready .location { transition: transform .35s cubic-bezier(.2,.8,.3,1); transform: none; }
-  .ready .counters, .ready .desc, .ready .hint { transition: transform .4s cubic-bezier(.2,.8,.3,1) .1s; transform: none; }
-  .ready .cards { transition: transform .4s ease .25s, opacity .4s ease .25s; transform: none; opacity: 1; }
-  .ready .frame { transition: opacity .5s ease; opacity: 1; }
-  .desc.swap { animation: descIn .18s ease; }
+  /* description, two lines */
+  .desc { position: absolute; left: 424px; top: 590px; width: 600px; z-index: 7; font-weight: 500; font-size: 28px; line-height: 37px; color: var(--desc); text-shadow: 0 0 5px rgba(80,150,255,.35); }
+  .desc.swap { animation: descIn .16s ease; }
   @keyframes descIn { from { opacity: 0; transform: translateX(-8px); } to { opacity: 1; transform: none; } }
-  .sound { cursor: pointer; }
-  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; } }
+
+  /* emblem, bottom right, partly off screen */
+  .emblem { position: absolute; left: 1052px; top: 520px; width: 300px; height: 300px; z-index: 5; }
+
+  /* entrance motion */
+  .tab, .location { transform: translateY(-90px); }
+  .lab, .num, .desc { opacity: 0; }
+  .cards { transform: translateY(30px); opacity: 0; }
+  .ready .tab, .ready .location { transition: transform .35s cubic-bezier(.2,.8,.3,1); transform: none; }
+  .ready .lab, .ready .num, .ready .desc { transition: opacity .35s ease .15s; opacity: 1; }
+  .ready .cards { transition: transform .35s ease .2s, opacity .35s ease .2s; transform: none; opacity: 1; }
+
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .cmd, .lab, .num, .desc, .cards { opacity: 1 !important; transform: none !important; } }
 </style>
 </head>
 <body>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
-        <!-- shared lighting: cool blue rim light from the right, soft key light from upper left -->
+    <!-- shared lighting: cool blue rim light from the right, soft key light from upper left -->
     <linearGradient id="rimR" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0" stop-color="#78b4ff" stop-opacity="0"/>
       <stop offset=".6" stop-color="#78b4ff" stop-opacity="0"/>
@@ -381,37 +380,43 @@
       </g>
     </symbol>
 
-    
-    
   </defs>
 </svg>
 
 <div id="screen">
   <div class="field" id="field"></div>
+  <div class="band-top"></div>
+  <div class="band-left"></div>
+  <div class="band-bottom"></div>
 
-  <div class="frame" aria-hidden="true">
+  <div class="lines" aria-hidden="true">
     <svg viewBox="0 0 1280 720">
-      <g class="glow" fill="none" stroke="#2f7bff" stroke-linecap="round" stroke-linejoin="round">
-        <!-- top rail from the tab to the right edge -->
-        <path d="M300 38 H1250" stroke-width="3"/>
-        <path d="M300 46 H1244" stroke-width="1.2" opacity=".7"/>
-        <!-- big frame around the field -->
-        <path d="M152 92 Q152 62 182 62 H1240 Q1252 62 1252 74 V520 Q1252 556 1216 556 H290" stroke-width="2.4"/>
-        <!-- left pillar -->
-        <path d="M152 92 V556" stroke-width="7"/>
-        <path d="M140 80 V570" stroke-width="1.5" opacity=".6"/>
-        <!-- bottom divider that sweeps into the counters box -->
-        <path d="M0 566 H250 Q270 566 280 580 L300 600" stroke-width="5"/>
-        <path d="M290 556 Q272 556 262 566" stroke-width="2.4"/>
-        <path d="M30 714 H240" stroke-width="2" opacity=".6"/>
-      </g>
-      <!-- light bar on the left pillar -->
-      <rect x="148" y="100" width="8" height="440" rx="4" fill="url(#pillarGlow)" opacity=".9"/>
       <defs>
-        <linearGradient id="pillarGlow" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#bfe0ff"/><stop offset=".5" stop-color="#5fa0ff"/><stop offset="1" stop-color="#2f7bff" stop-opacity="0"/>
+        <linearGradient id="pillar" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#2f7bff"/><stop offset=".5" stop-color="#cfe6ff"/><stop offset="1" stop-color="#2f7bff"/>
         </linearGradient>
+        <clipPath id="fieldClip"><rect x="112" y="108" width="1168" height="469"/></clipPath>
       </defs>
+      <!-- frame outlines inside the field -->
+      <g clip-path="url(#fieldClip)" fill="none" stroke="#3a7cff" stroke-width="3" opacity=".75" class="glow">
+        <path d="M165 182 Q165 152 195 152 H1026 Q1056 152 1056 182 V577"/>
+        <path d="M165 182 V250 Q165 262 177 268 Q192 276 192 296 Q192 316 177 324 Q165 330 165 342 V577"/>
+        <circle cx="1196" cy="430" r="150"/>
+      </g>
+      <g class="glow" fill="none" stroke="#2f7bff" stroke-linecap="round">
+        <!-- top rail from the tab corner across the screen -->
+        <path d="M0 70 H120" stroke-width="3"/>
+        <path d="M236 0 V50 Q236 70 256 70 H1280" stroke-width="4"/>
+        <path d="M665 100 H1280" stroke-width="2.4"/>
+        <!-- bottom divider and the double vertical line beside the counters -->
+        <path d="M0 577 H1280" stroke-width="4"/>
+        <path d="M374 586 V720 M384 586 V720" stroke-width="2.6"/>
+        <!-- thin label rules in the counters box -->
+        <path d="M0 594 H182" stroke="#ff8a20" stroke-width="1.6" opacity=".8"/>
+        <path d="M0 656 H162" stroke="#4f8cff" stroke-width="1.6" opacity=".8"/>
+      </g>
+      <!-- the bright left pillar -->
+      <rect x="98" y="108" width="14" height="469" fill="url(#pillar)" class="glow"/>
     </svg>
   </div>
 
@@ -422,7 +427,7 @@
     <li><span class="cmd"><span class="label">Loading&hellip;</span></span></li>
   </ul>
 
-  <div class="party" aria-label="Kyo, a black cat, and Goose, a tabby, sitting together">
+  <div class="party">
     <div class="shadow"></div>
     <svg class="cat-scene" viewBox="0 0 200 128" role="img" aria-label="Kyo, a black cat, and Goose, a tabby, sitting side by side">
       <use href="#cat-black" x="8" y="8" width="88" height="106"/>
@@ -439,24 +444,21 @@
 
   <div class="cards" id="cards"></div>
 
-  <div class="counters">
-    <div class="lab o">PAGES</div>
-    <div class="num y" id="count">0</div>
-    <div class="lab b">TIME</div>
-    <div class="num c" id="clock">00:00</div>
-  </div>
+  <div class="lab o">PAGES</div>
+  <div class="num y" id="count">0</div>
+  <div class="lab b">TIME</div>
+  <div class="num c" id="clock">00:00</div>
 
   <div class="desc" id="desc">&nbsp;</div>
-  <div class="hint"><b>&uarr;</b><b>&darr;</b> Select &nbsp; <b>Enter</b> Open &nbsp; <span class="sound" id="sound"><b>M</b> Sound on</span></div>
 
   <svg class="emblem" viewBox="0 0 200 200" aria-hidden="true">
-    <g fill="none" stroke="#2f7bff" stroke-width="5" class="glow">
+    <g fill="none" stroke="#2f7bff" stroke-width="7" class="glow">
       <circle cx="100" cy="100" r="92"/>
-      <ellipse cx="100" cy="122" rx="38" ry="30"/>
-      <ellipse cx="58" cy="78" rx="15" ry="19" transform="rotate(-20 58 78)"/>
-      <ellipse cx="86" cy="58" rx="15" ry="20" transform="rotate(-6 86 58)"/>
-      <ellipse cx="116" cy="58" rx="15" ry="20" transform="rotate(6 116 58)"/>
-      <ellipse cx="143" cy="78" rx="15" ry="19" transform="rotate(20 143 78)"/>
+      <ellipse cx="100" cy="124" rx="38" ry="30"/>
+      <ellipse cx="57" cy="80" rx="14" ry="18" transform="rotate(-20 57 80)"/>
+      <ellipse cx="85" cy="59" rx="14" ry="19" transform="rotate(-6 85 59)"/>
+      <ellipse cx="115" cy="59" rx="14" ry="19" transform="rotate(6 115 59)"/>
+      <ellipse cx="143" cy="80" rx="14" ry="18" transform="rotate(20 143 80)"/>
     </g>
   </svg>
 </div>
@@ -469,15 +471,15 @@
 
   // Optional nicer text per repo. Anything not here uses the repo's GitHub description.
   const OVERRIDES = {
-    'history-timeline': { title: 'History Timeline', blurb: 'Study world history on an interactive timeline and map.' },
-    'case-cover-maker': { title: 'Case Cover Maker', blurb: 'Design printable cover art for Blu-ray, 4K and DVD cases.' },
-    'japanese-study-guide': { title: 'Japanese Study Guide', blurb: 'Review and practice Japanese.' },
+    'history-timeline': { title: 'History Timeline', blurb: 'Study world history on an\ninteractive timeline and map.' },
+    'case-cover-maker': { title: 'Case Cover Maker', blurb: 'Design printable cover art\nfor Blu-ray, 4K and DVD cases.' },
+    'japanese-study-guide': { title: 'Japanese Study Guide', blurb: 'Review kanji and vocabulary\nfor studying Japanese.' },
   };
 
   // Shown if GitHub's API can't be reached (offline or rate limited).
   const FALLBACK = ['history-timeline', 'case-cover-maker', 'japanese-study-guide'];
 
-  // The party. Change the names here.
+  // The party.
   const CATS = [
     { name: 'Kyo', lv: 99, hp: [9, 9], mp: [100, 100] },
     { name: 'Goose', lv: 99, hp: [9, 9], mp: [100, 100] },
@@ -486,7 +488,7 @@
   // A site counts as NEW! if it was updated within this many days.
   const NEW_DAYS = 14;
 
-  // Menu sounds, synthesized in the browser (no audio files).
+  // Menu sounds, synthesized in the browser (no audio files). Press M to mute.
   let audio = null;
   let soundOn = localStorage.getItem('menu-sound') !== 'off';
   function ctx() {
@@ -504,7 +506,7 @@
     o.connect(g).connect(a.destination); o.start(a.currentTime + start); o.stop(a.currentTime + start + dur + 0.02);
   }
   const sfx = {
-    move() { if (!soundOn) return; tone(1320, 0, 0.06, 'triangle', 0.08, 1760); },
+    move() { if (soundOn) tone(1320, 0, 0.06, 'triangle', 0.08, 1760); },
     confirm() { if (!soundOn) return; tone(880, 0, 0.12, 'sine', 0.12); tone(1318.5, 0.07, 0.22, 'sine', 0.1); tone(1760, 0.07, 0.25, 'triangle', 0.04); },
   };
   let userActed = false;
@@ -534,7 +536,7 @@
         <div class="stats">
           <div class="row lv"><span class="k">LV</span><span class="v">${pad(c.lv, 3)}</span></div>
           <div class="row hp" style="--fill:${(c.hp[0] / c.hp[1] * 100).toFixed(0)}%"><span class="k">HP</span><span class="v">${pad(c.hp[0], 3)}/${c.hp[1]}</span></div>
-          <div class="row mp" style="--fill:${(c.mp[0] / c.mp[1] * 100).toFixed(0)}%"><span class="k">MP</span><span class="v">${pad(c.mp[0], 3)}/${c.mp[1]}</span></div>
+          <div class="row mp" style="--fill:${(c.mp[0] / c.mp[1] * 100).toFixed(0)}%"><span class="k">MP</span><span class="v">${c.mp[0]}/${c.mp[1]}</span></div>
         </div>
       </div>`).join('');
   }
@@ -547,7 +549,7 @@
     list.innerHTML = sites.map((s, i) => {
       const o = OVERRIDES[s.name] || {};
       const isNew = s.pushed_at && (now - new Date(s.pushed_at)) < NEW_DAYS * 864e5;
-      return `<li role="none"><a class="cmd" role="menuitem" data-i="${i}" href="${siteUrl(s)}" style="--i:${(0.15 + i * 0.06).toFixed(2)}s">
+      return `<li role="none"><a class="cmd" role="menuitem" data-i="${i}" href="${siteUrl(s)}" style="--i:${(0.12 + i * 0.05).toFixed(2)}s">
         <span class="label">${escapeHtml(o.title || prettify(s.name))}</span>
         ${isNew ? '<span class="new">NEW!</span>' : ''}
       </a></li>`;
@@ -563,8 +565,7 @@
 
   function open(i) {
     select(i);
-    const el = document.querySelectorAll('.cmd')[current];
-    el.classList.add('pressed');
+    document.querySelectorAll('.cmd')[current].classList.add('pressed');
     sfx.confirm();
     setTimeout(() => { location.href = siteUrl(sites[current]); }, 260);
   }
@@ -576,13 +577,9 @@
     if (focus) cmds[current].focus({ preventScroll: true });
     const s = sites[current];
     const o = OVERRIDES[s.name] || {};
-    const when = s.pushed_at
-      ? 'Last updated ' + new Date(s.pushed_at).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })
-      : '';
     const desc = document.getElementById('desc');
     desc.classList.remove('swap'); void desc.offsetWidth; desc.classList.add('swap');
-    desc.innerHTML =
-      escapeHtml(o.blurb || s.description || 'A little page of its own.') + (when ? `<span class="when">${when}</span>` : '');
+    desc.innerHTML = escapeHtml(o.blurb || s.description || 'A little page of its own.').replace(/\n/g, '<br>');
   }
 
   document.addEventListener('keydown', e => {
@@ -590,7 +587,9 @@
     if (e.key === 'ArrowDown') { e.preventDefault(); select(current + 1, true); sfx.move(); }
     else if (e.key === 'ArrowUp') { e.preventDefault(); select(current - 1, true); sfx.move(); }
     else if (e.key === 'Enter') { e.preventDefault(); open(current); }
-    else if (e.key === 'm' || e.key === 'M') { toggleSound(); }
+    else if (e.key === 'm' || e.key === 'M') {
+      soundOn = !soundOn; localStorage.setItem('menu-sound', soundOn ? 'on' : 'off'); if (soundOn) sfx.move();
+    }
   });
 
   function tick() {
@@ -602,10 +601,10 @@
 
   (function makeBokeh() {
     const f = document.getElementById('field');
-    const colors = ['#7fb2ff', '#ffd27a', '#a9c8ff', '#ffffff'];
+    const colors = ['#cfe2ff', '#ffd27a', '#a9c8ff', '#ffffff'];
     let html = '';
-    for (let i = 0; i < 18; i++) {
-      const size = 6 + Math.random() * 26;
+    for (let i = 0; i < 16; i++) {
+      const size = 6 + Math.random() * 22;
       html += `<span class="bokeh" style="left:${(Math.random() * 100).toFixed(1)}%;top:${(Math.random() * 90).toFixed(1)}%;width:${size.toFixed(0)}px;height:${size.toFixed(0)}px;background:radial-gradient(circle, ${colors[i % 4]} 0%, transparent 70%);--d:${(6 + Math.random() * 8).toFixed(1)}s;--dx:${(Math.random() * 40 - 20).toFixed(0)}px;--dy:${(Math.random() * 30 - 15).toFixed(0)}px"></span>`;
     }
     f.innerHTML = html;
@@ -625,15 +624,6 @@
     }
     render();
   }
-
-  function toggleSound() {
-    soundOn = !soundOn;
-    localStorage.setItem('menu-sound', soundOn ? 'on' : 'off');
-    document.getElementById('sound').innerHTML = `<b>M</b> Sound ${soundOn ? 'on' : 'off'}`;
-    if (soundOn) sfx.move();
-  }
-  document.getElementById('sound').addEventListener('click', toggleSound);
-  document.getElementById('sound').innerHTML = `<b>M</b> Sound ${soundOn ? 'on' : 'off'}`;
 
   renderCards();
   load().then(() => requestAnimationFrame(() => document.getElementById('screen').classList.add('ready')));
