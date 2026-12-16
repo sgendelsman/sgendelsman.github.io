@@ -482,17 +482,18 @@
   const USER = 'sgendelsman';
 
   // Repos never listed. Archived repos and this site itself are skipped automatically.
-  const HIDE = ['history-study'];
+  const HIDE = [];
 
   // Optional nicer text per repo. Anything not here uses the repo's GitHub description.
   const OVERRIDES = {
     'history-timeline': { title: 'History Timeline', blurb: 'Study world history on an\ninteractive timeline and map.' },
+    'history-study': { title: 'History Terms', blurb: 'Study history terms in time order,\nlinked to the textbook.' },
     'case-cover-maker': { title: 'Case Cover Maker', blurb: 'Design printable cover art\nfor Blu-ray, 4K and DVD cases.' },
     'japanese-study-guide': { title: 'Japanese Study Guide', blurb: 'Review kanji and vocabulary\nfor studying Japanese.' },
   };
 
   // Shown if GitHub's API can't be reached (offline or rate limited).
-  const FALLBACK = ['history-timeline', 'case-cover-maker', 'japanese-study-guide'];
+  const FALLBACK = ['history-timeline', 'history-study', 'case-cover-maker', 'japanese-study-guide'];
 
   // The party.
   const CATS = [
